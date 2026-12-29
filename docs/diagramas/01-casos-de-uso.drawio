@@ -1,0 +1,117 @@
+<mxfile host="app.diagrams.net" modified="2026-12-26T22:15:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="casos-uso" name="01 - Casos de uso">
+    <mxGraphModel dx="1800" dy="1160" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1160" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Raízes do Nordeste — Casos de uso implementados" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=30;fontStyle=1;fontColor=#18324B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1700" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Atores autenticados e permissões aplicadas nas rotas; funções de cliente final e gateway externo não estão implementadas." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#52677A;" vertex="1" parent="1">
+          <mxGeometry x="42" y="76" width="1700" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="system" value="API Raízes do Nordeste (JWT obrigatório nas rotas funcionais)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FAFC;strokeColor=#8DA2B5;dashed=1;align=left;verticalAlign=top;spacingTop=12;spacingLeft=16;fontSize=17;fontStyle=1;fontColor=#30485D;" vertex="1" parent="1">
+          <mxGeometry x="280" y="125" width="1480" height="985" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-admin" value="ADMINISTRADOR" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;fontColor=#18324B;" vertex="1" parent="1">
+          <mxGeometry x="60" y="220" width="150" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-manager" value="GERENTE" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;fontColor=#18324B;" vertex="1" parent="1">
+          <mxGeometry x="60" y="420" width="150" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-attendant" value="ATENDENTE" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;fontColor=#18324B;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="150" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-kitchen" value="COZINHA" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;fontColor=#18324B;" vertex="1" parent="1">
+          <mxGeometry x="60" y="820" width="150" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-login" value="Autenticar usuário&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Perfis ativos; token JWT&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCEEFF;strokeColor=#4A83B7;fontSize=16;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="330" y="175" width="320" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-clients-read" value="Consultar clientes&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Todos os perfis autenticados&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#7797B0;fontSize=16;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="700" y="175" width="320" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-users" value="Gerenciar usuários&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ADMINISTRADOR&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF0D6;strokeColor=#C08A32;fontSize=16;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="175" width="320" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-units" value="Gerenciar unidades&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ADMINISTRADOR&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF0D6;strokeColor=#C08A32;fontSize=16;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="175" width="280" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-clients-write" value="Cadastrar, atualizar e&lt;br&gt;desativar clientes&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ADMINISTRADOR, GERENTE,&lt;br&gt;ATENDENTE&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#7797B0;fontSize=14;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="330" y="335" width="320" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-clients-delete" value="Excluir cliente elegível&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ADMINISTRADOR, GERENTE&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#7797B0;fontSize=15;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="700" y="335" width="320" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-products" value="Gerenciar produtos&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ADMINISTRADOR, GERENTE&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=16;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="335" width="320" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-stock" value="Gerenciar estoque e&lt;br&gt;movimentações&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ADMINISTRADOR, GERENTE&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="335" width="280" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-orders-create" value="Criar e consultar pedidos&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ADMINISTRADOR, GERENTE,&lt;br&gt;ATENDENTE&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=15;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="330" y="505" width="320" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-orders-status" value="Alterar status do pedido&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ADMINISTRADOR, GERENTE,&lt;br&gt;ATENDENTE, COZINHA&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;CONFIRMADO/EM_PREPARACAO:&lt;br&gt;pagamento integral aprovado se total &gt; 0;&lt;br&gt;total zero dispensa pagamento&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="700" y="490" width="320" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-orders-cancel" value="Cancelar pedido&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ADMINISTRADOR, GERENTE,&lt;br&gt;ATENDENTE; pagamento aprovado&lt;br&gt;exige estorno&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="505" width="320" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-promos" value="Gerenciar promoções e&lt;br&gt;associações&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ADMINISTRADOR, GERENTE&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="505" width="280" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-payment" value="Registrar pagamento simulado&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ADMINISTRADOR, GERENTE,&lt;br&gt;ATENDENTE&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F2E9FA;strokeColor=#9270B0;fontSize=15;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="330" y="690" width="320" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-refund" value="Estornar pagamento simulado&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ADMINISTRADOR, GERENTE&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F2E9FA;strokeColor=#9270B0;fontSize=15;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="700" y="690" width="320" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-loyalty-read" value="Consultar fidelidade e&lt;br&gt;movimentações&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Todos os perfis autenticados&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#7797B0;fontSize=14;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="690" width="320" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-loyalty-write" value="Alterar consentimento e&lt;br&gt;resgatar pontos&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ADMINISTRADOR, GERENTE,&lt;br&gt;ATENDENTE&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#7797B0;fontSize=14;fontColor=#18324B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="690" width="280" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="note-unit" value="Escopo: operações de pedidos, pagamentos e estoque respeitam a unidade do usuário;&lt;br&gt;ADMINISTRADOR pode operar entre unidades." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E8;strokeColor=#D4B66B;fontSize=13;fontColor=#604B21;align=center;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="330" y="875" width="670" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="note-scope" value="Não representados como implementados: API pública de cliente/cardápio, autenticação direta de cliente e gateway externo.&lt;br&gt;Pagamentos são simulados." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E8;strokeColor=#D4B66B;fontSize=13;fontColor=#604B21;align=center;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="875" width="680" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc-admin" value="" style="endArrow=none;html=1;strokeColor=#52677A;" edge="1" parent="1" source="actor-admin" target="uc-users">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="225" y="285"/>
+              <mxPoint x="225" y="227.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-manager" value="" style="endArrow=none;html=1;strokeColor=#52677A;" edge="1" parent="1" source="actor-manager" target="uc-products">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="235" y="485"/>
+              <mxPoint x="235" y="392.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-attendant" value="" style="endArrow=none;html=1;strokeColor=#52677A;" edge="1" parent="1" source="actor-attendant" target="uc-orders-create">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245" y="685"/>
+              <mxPoint x="245" y="562.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-kitchen" value="" style="endArrow=none;html=1;strokeColor=#52677A;" edge="1" parent="1" source="actor-kitchen" target="uc-orders-status">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="255" y="885"/>
+              <mxPoint x="255" y="562.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -36,7 +36,7 @@ A aplicação segue o fluxo **rotas → controllers → services → repositorie
 
 ## Regras de negócio
 
-- A confirmação do pedido exige estoque suficiente e registra a baixa na mesma transação. O cancelamento de pedido integrado devolve as baixas vinculadas.
+- Pedidos são criados pendentes e sem baixa de estoque. Para confirmar um pedido com total positivo, exige-se pagamento aprovado cujo valor seja exatamente igual ao total efetivo; total exatamente zero dispensa pagamento e total negativo é rejeitado. A confirmação baixa o estoque na mesma transação, e iniciar a preparação também exige esse pagamento aprovado para pedidos positivos. O cancelamento de pedido integrado devolve as baixas vinculadas.
 - Pedidos antigos sem baixa integrada e sem movimentações vinculadas podem ser cancelados sem devolução automática; possíveis baixas manuais precisam de revisão.
 - A fidelidade é opcional e exige consentimento para acumular e resgatar. Os pontos não expiram.
 - A taxa `FIDELIDADE_PONTOS_POR_REAL=0.1` representa um ponto a cada R$ 10,00 pagos, com arredondamento para baixo por pagamento.

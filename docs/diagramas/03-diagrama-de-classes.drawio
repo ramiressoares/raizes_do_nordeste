@@ -1,0 +1,138 @@
+<mxfile host="app.diagrams.net" modified="2026-12-26T22:15:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="classes" name="03 - Classes conceituais e módulos">
+    <mxGraphModel dx="1900" dy="1420" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1420" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Raízes do Nordeste — Modelo de classes conceitual" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=30;fontStyle=1;fontColor=#18324B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1820" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Atributos e relacionamentos representam o esquema 001–006; operações reais ficam em módulos de service/repository, não em classes de domínio JavaScript." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#52677A;" vertex="1" parent="1">
+          <mxGeometry x="42" y="76" width="1820" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="cliente" value="&lt;b&gt;«conceitual» Cliente&lt;/b&gt;&lt;br&gt;id_cliente: bigint&lt;br&gt;nome: string&lt;br&gt;cpf?, telefone?, email?&lt;br&gt;ativo: boolean" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#5B88AA;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="155" width="330" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="pedido" value="&lt;b&gt;«conceitual» Pedido&lt;/b&gt;&lt;br&gt;id_pedido: bigint&lt;br&gt;id_cliente?: bigint; id_unidade: bigint&lt;br&gt;status: PENDENTE/CONFIRMADO/&lt;br&gt;EM_PREPARACAO/PRONTO/&lt;br&gt;SAIU_PARA_ENTREGA/&lt;br&gt;ENTREGUE/CANCELADO&lt;br&gt;canal: APP/WEB/TOTEM/BALCAO&lt;br&gt;valor_total: decimal; estoque_integrado: boolean" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="145" width="370" height="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="item-pedido" value="&lt;b&gt;«conceitual» ItemPedido&lt;/b&gt;&lt;br&gt;id_item_pedido: bigint&lt;br&gt;id_pedido, id_produto: bigint&lt;br&gt;quantidade: integer&lt;br&gt;preco_unitario, subtotal: decimal&lt;br&gt;preco_original?, percentual_desconto? [002]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="860" y="155" width="350" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="produto" value="&lt;b&gt;«conceitual» Produto&lt;/b&gt;&lt;br&gt;id_produto: bigint&lt;br&gt;nome, descricao, categoria&lt;br&gt;preco: decimal&lt;br&gt;ativo: boolean" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#5B88AA;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="155" width="320" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="unidade" value="&lt;b&gt;«conceitual» Unidade&lt;/b&gt;&lt;br&gt;id_unidade: bigint&lt;br&gt;nome, cnpj, telefone&lt;br&gt;logradouro, cidade, estado, cep&lt;br&gt;ativo: boolean" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#5B88AA;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="155" width="240" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="pagamento" value="&lt;b&gt;«conceitual» Pagamento&lt;/b&gt;&lt;br&gt;id_pagamento, id_pedido: bigint&lt;br&gt;valor_pago: decimal&lt;br&gt;forma: DINHEIRO/CARTAO/PIX&lt;br&gt;status: APROVADO/ESTORNADO&lt;br&gt;transacao_gateway?, data_pagamento" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9FA;strokeColor=#9270B0;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="485" width="370" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="usuario" value="&lt;b&gt;«conceitual» Usuario&lt;/b&gt;&lt;br&gt;id_usuario, id_unidade?: bigint&lt;br&gt;nome, email, senha_hash&lt;br&gt;perfil: ADMINISTRADOR/GERENTE/&lt;br&gt;ATENDENTE/COZINHA&lt;br&gt;ativo, data_cadastro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0D6;strokeColor=#C08A32;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="485" width="330" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="estoque" value="&lt;b&gt;«conceitual» Estoque&lt;/b&gt;&lt;br&gt;id_estoque: bigint&lt;br&gt;id_unidade, id_produto: bigint&lt;br&gt;quantidade_atual, quantidade_minima&lt;br&gt;UNIQUE (id_unidade, id_produto)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="485" width="320" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="mov-estoque" value="&lt;b&gt;«conceitual» MovimentacaoEstoque&lt;/b&gt;&lt;br&gt;id_movimentacao: bigint&lt;br&gt;id_estoque, id_pedido?: bigint [006]&lt;br&gt;tipo: ENTRADA/SAIDA&lt;br&gt;quantidade, motivo, data_movimentacao" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="485" width="240" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="fidelidade" value="&lt;b&gt;«conceitual» Fidelidade&lt;/b&gt;&lt;br&gt;id_fidelidade, id_cliente: bigint&lt;br&gt;pontos_saldo: integer&lt;br&gt;consentimento: boolean&lt;br&gt;data_consentimento, data_atualizacao" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9FA;strokeColor=#9270B0;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="835" width="330" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="mov-fidelidade" value="&lt;b&gt;«conceitual» MovimentacaoFidelidade&lt;/b&gt;&lt;br&gt;id_movimentacao_fidelidade: bigint&lt;br&gt;id_fidelidade, id_usuario: bigint&lt;br&gt;id_pagamento?: bigint&lt;br&gt;tipo: ACUMULO/RESGATE/ESTORNO; pontos&lt;br&gt;chave_idempotencia?, fidelidade_apos? [004/005]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9FA;strokeColor=#9270B0;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="835" width="370" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="promocao" value="&lt;b&gt;«conceitual» Promocao&lt;/b&gt;&lt;br&gt;id_promocao: bigint&lt;br&gt;nome_promocao, descricao&lt;br&gt;tipo_desconto: PERCENTUAL&lt;br&gt;valor_desconto, data_inicio, data_fim&lt;br&gt;ativa: boolean" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0D6;strokeColor=#C08A32;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="860" y="835" width="350" height="225" as="geometry"/>
+        </mxCell>
+        <mxCell id="promo-product" value="&lt;b&gt;«conceitual» PromocaoProduto&lt;/b&gt;&lt;br&gt;id_promocao_produto: bigint&lt;br&gt;id_promocao, id_produto: bigint&lt;br&gt;data_aplicacao, ativo: boolean&lt;br&gt;Associação entre Promoção e Produto" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0D6;strokeColor=#C08A32;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="835" width="320" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="note-services" value="Implementação real: a lógica está em módulos de serviço e o SQL em repositories.&lt;br&gt;Ex.: pedidos.service.js (criar, alterarStatus, cancelar); pagamentos.service.js (criar, estornar); fidelidade.service.js (consentir, resgatar, acumularPagamento, estornarPagamento).&lt;br&gt;Transições: PENDENTE -&gt; CONFIRMADO/CANCELADO; CONFIRMADO -&gt; EM_PREPARACAO/CANCELADO;&lt;br&gt;EM_PREPARACAO -&gt; PRONTO -&gt; SAIU_PARA_ENTREGA -&gt; ENTREGUE.&lt;br&gt;CONFIRMADO e EM_PREPARACAO exigem pagamento aprovado integral se total &gt; 0; total zero dispensa pagamento; confirmação baixa estoque.&lt;br&gt;Os quadros «conceitual» não afirmam que classes JavaScript correspondentes existam." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E8;strokeColor=#D4B66B;fontSize=13;fontColor=#604B21;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;spacingTop=12;spacingBottom=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1100" width="1840" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-cliente-pedido" value="PEDIDO 0..1 CLIENTE / CLIENTE 0..N PEDIDOS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#52677A;fontColor=#31465A;fontSize=12;endArrow=none;" edge="1" parent="1" source="cliente" target="pedido">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-pedido-item" value="pedido 1 / itens 1..N na aplicação" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#52677A;fontColor=#31465A;fontSize=12;endArrow=none;" edge="1" parent="1" source="pedido" target="item-pedido">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-item-produto" value="item 1 produto / produto 0..N itens" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#52677A;fontColor=#31465A;fontSize=12;endArrow=none;" edge="1" parent="1" source="item-pedido" target="produto">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-pedido-pagamento" value="pedido 0..1 / pagamento 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9270B0;fontColor=#604B78;fontSize=12;endArrow=none;" edge="1" parent="1" source="pedido" target="pagamento">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-unidade-pedido" value="unidade 1 / pedidos 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#52677A;fontColor=#31465A;fontSize=12;endArrow=none;" edge="1" parent="1" source="unidade" target="pedido">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1620" y="430"/>
+              <mxPoint x="615" y="430"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-unidade-usuario" value="unidade 0..1 por usuário; admin pode não ter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C08A32;fontColor=#604B21;fontSize=12;endArrow=none;" edge="1" parent="1" source="unidade" target="usuario">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1620" y="760"/>
+              <mxPoint x="205" y="760"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-unidade-stock" value="unidade 1 / estoques 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#5A9A69;fontColor=#315C3A;fontSize=12;endArrow=none;" edge="1" parent="1" source="unidade" target="estoque">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-product-stock" value="produto 1 / estoques 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#5A9A69;fontColor=#315C3A;fontSize=12;endArrow=none;" edge="1" parent="1" source="produto" target="estoque">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-stock-movement" value="estoque 1 / movimentos 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#5A9A69;fontColor=#315C3A;fontSize=12;endArrow=none;" edge="1" parent="1" source="estoque" target="mov-estoque">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-order-stock-movement" value="pedido 0..N movimentos vinculados [006]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#5A9A69;fontColor=#315C3A;fontSize=12;endArrow=none;" edge="1" parent="1" source="pedido" target="mov-estoque">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="615" y="790"/>
+              <mxPoint x="1760" y="790"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-client-loyalty" value="cliente 1 / fidelidade 0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9270B0;fontColor=#604B78;fontSize=12;endArrow=none;" edge="1" parent="1" source="cliente" target="fidelidade">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="400"/>
+              <mxPoint x="20" y="800"/>
+            </Array>
+            <mxPoint x="80" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-loyalty-movement" value="fidelidade 1 / movimentos 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9270B0;fontColor=#604B78;fontSize=12;endArrow=none;" edge="1" parent="1" source="fidelidade" target="mov-fidelidade">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-user-fidelity-movement" value="usuário 1 / movimentos 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C08A32;fontColor=#604B21;fontSize=12;endArrow=none;" edge="1" parent="1" source="usuario" target="mov-fidelidade">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-payment-fidelity-movement" value="pagamento 0..2 movimentos: até 1 ACUMULO e 1 ESTORNO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9270B0;fontColor=#604B78;fontSize=12;endArrow=none;" edge="1" parent="1" source="pagamento" target="mov-fidelidade">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="615" y="790"/>
+              <mxPoint x="615" y="950"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-promotion-assoc" value="promoção 1 / associação 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C08A32;fontColor=#604B21;fontSize=12;endArrow=none;" edge="1" parent="1" source="promocao" target="promo-product">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-product-assoc" value="produto 1 / associação 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C08A32;fontColor=#604B21;fontSize=12;endArrow=none;" edge="1" parent="1" source="produto" target="promo-product">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1885" y="380"/>
+              <mxPoint x="1885" y="800"/>
+              <mxPoint x="1430" y="800"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

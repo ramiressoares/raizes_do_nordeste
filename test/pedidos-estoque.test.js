@@ -42,7 +42,9 @@ async function consultar(sql, values, atual) {
       .sort((a, b) => Number(a.id_produto) - Number(b.id_produto)).map((e) => ({ ...e })) };
   }
   if (sql.startsWith('SELECT EXISTS') && sql.includes('FROM public.pagamentos')) {
-    return { rows: [{ existe: atual.pagamentosAprovados.has(values[0]) }] };
+    const valorPago = atual.pagamentosValores.get(values[0]) ?? atual.pedidos.get(values[0])?.valor_total;
+    return { rows: [{ existe: atual.pagamentos.get(values[0]) === 'APROVADO'
+      && (values[1] == null || valorPago === values[1]) }] };
   }
   if (sql.startsWith('INSERT INTO public.pedidos')) {
     const [id_cliente, id_unidade, canal_pedido, observacoes, valor_total] = values;
@@ -128,7 +130,7 @@ before(async () => {
 
 beforeEach(() => {
   estado = {
-    pedidos: new Map([['10', { id_pedido: '10', id_unidade: '1', status: 'PENDENTE', estoque_integrado: false }]]),
+    pedidos: new Map([['10', { id_pedido: '10', id_unidade: '1', status: 'PENDENTE', valor_total: '5.00', estoque_integrado: false }]]),
     itens: [
       { id_pedido: '10', id_produto: '20', quantidade: 3 },
       { id_pedido: '10', id_produto: '21', quantidade: 2 }
@@ -138,7 +140,8 @@ beforeEach(() => {
       ['2', { id_estoque: '2', id_unidade: '1', id_produto: '21', quantidade_atual: 4, quantidade_minima: 0 }]
     ]),
     movimentacoes: [],
-    pagamentosAprovados: new Set()
+    pagamentos: new Map(),
+    pagamentosValores: new Map()
   };
   comandos = [];
   falhar = null;
@@ -163,6 +166,7 @@ test('compra criada e confirmada baixa o estoque dos itens da unidade', async ()
   });
   assert.equal(response.status, 201);
   const pedido = await response.json();
+  estado.pagamentos.set(pedido.id_pedido, 'APROVADO');
   assert.equal((await alterar('CONFIRMADO', pedido.id_pedido)).status, 200);
   assert.equal(estado.estoques.get('1').quantidade_atual, 2);
   assert.equal(estado.movimentacoes[0].id_pedido, pedido.id_pedido);
@@ -170,6 +174,7 @@ test('compra criada e confirmada baixa o estoque dos itens da unidade', async ()
 });
 
 test('confirmação baixa cada item e registra saída vinculada uma única vez', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   assert.equal((await alterar('CONFIRMADO')).status, 200);
   assert.equal(estado.pedidos.get('10').status, 'CONFIRMADO');
   assert.equal(estado.pedidos.get('10').estoque_integrado, true);
@@ -182,6 +187,7 @@ test('confirmação baixa cada item e registra saída vinculada uma única vez',
 });
 
 test('estoque insuficiente ou ausente impede confirmação sem baixa parcial', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   estado.estoques.get('2').quantidade_atual = 1;
   assert.equal((await alterar('CONFIRMADO')).status, 409);
   assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [5, 1]);
@@ -194,7 +200,9 @@ test('estoque insuficiente ou ausente impede confirmação sem baixa parcial', a
 });
 
 test('cancelamento devolve apenas baixa comprovada e não devolve duas vezes', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   assert.equal((await alterar('CONFIRMADO')).status, 200);
+  estado.pagamentos.set('10', 'ESTORNADO');
   assert.equal((await alterar(null, '10', 'DELETE')).status, 200);
   assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [5, 4]);
   assert.deepEqual(estado.movimentacoes.map((m) => m.tipo_movimentacao), ['SAIDA', 'SAIDA', 'ENTRADA', 'ENTRADA']);
@@ -214,8 +222,9 @@ test('cancelamento pendente e legado sem baixa vinculada não movimentam estoque
 });
 
 test('pagamento aprovado impede cancelamento e preserva a baixa', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   assert.equal((await alterar('CONFIRMADO')).status, 200);
-  estado.pagamentosAprovados.add('10');
+  estado.pagamentosValores.set('10', '4.99');
   assert.equal((await alterar('CANCELADO')).status, 409);
   assert.equal(estado.pedidos.get('10').status, 'CONFIRMADO');
   assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [2, 2]);
@@ -224,6 +233,7 @@ test('pagamento aprovado impede cancelamento e preserva a baixa', async () => {
 
 for (const ponto of ['movimentacao', 'status']) {
   test(`falha em ${ponto} reverte estoque, histórico e status`, async () => {
+    estado.pagamentos.set('10', 'APROVADO');
     falhar = ponto;
     assert.equal((await alterar('CONFIRMADO')).status, 500);
     assert.equal(estado.pedidos.get('10').status, 'PENDENTE');
@@ -234,7 +244,9 @@ for (const ponto of ['movimentacao', 'status']) {
 }
 
 test('histórico parcial impede devolução inconsistente', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   assert.equal((await alterar('CONFIRMADO')).status, 200);
+  estado.pagamentos.set('10', 'ESTORNADO');
   estado.movimentacoes.pop();
   assert.equal((await alterar('CANCELADO')).status, 409);
   assert.equal(estado.pedidos.get('10').status, 'CONFIRMADO');
@@ -242,7 +254,9 @@ test('histórico parcial impede devolução inconsistente', async () => {
 });
 
 test('pedido integrado com histórico ausente não é tratado como legado', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   assert.equal((await alterar('CONFIRMADO')).status, 200);
+  estado.pagamentos.set('10', 'ESTORNADO');
   estado.movimentacoes = [];
   const resultado = await alterar('CANCELADO');
   assert.equal(resultado.status, 409);
@@ -271,7 +285,9 @@ test('pedido pendente com movimentação vinculada não pode ser cancelado', asy
 });
 
 test('falha no cancelamento reverte a devolução e permite nova tentativa', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   assert.equal((await alterar('CONFIRMADO')).status, 200);
+  estado.pagamentos.set('10', 'ESTORNADO');
   falhar = 'status';
   assert.equal((await alterar('CANCELADO')).status, 500);
   assert.equal(estado.pedidos.get('10').status, 'CONFIRMADO');
@@ -283,7 +299,9 @@ test('falha no cancelamento reverte a devolução e permite nova tentativa', asy
 });
 
 test('devolução que excede o limite do estoque é rejeitada integralmente', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   assert.equal((await alterar('CONFIRMADO')).status, 200);
+  estado.pagamentos.set('10', 'ESTORNADO');
   estado.estoques.get('2').quantidade_atual = 2147483647;
   assert.equal((await alterar('CANCELADO')).status, 409);
   assert.equal(estado.pedidos.get('10').status, 'CONFIRMADO');
@@ -292,6 +310,7 @@ test('devolução que excede o limite do estoque é rejeitada integralmente', as
 });
 
 test('pedido sem itens não pode ser confirmado', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   estado.itens = [];
   assert.equal((await alterar('CONFIRMADO')).status, 409);
   assert.equal(estado.pedidos.get('10').status, 'PENDENTE');
@@ -299,6 +318,7 @@ test('pedido sem itens não pode ser confirmado', async () => {
 });
 
 test('confirmações simultâneas do mesmo pedido não duplicam a baixa simulada', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
   const respostas = await Promise.all([alterar('CONFIRMADO'), alterar('CONFIRMADO')]);
   assert.deepEqual(respostas.map((r) => r.status).sort(), [200, 409]);
   assert.equal(estado.movimentacoes.length, 2);
@@ -306,9 +326,85 @@ test('confirmações simultâneas do mesmo pedido não duplicam a baixa simulada
 });
 
 test('pedidos concorrentes não consomem o mesmo saldo simulado', async () => {
-  estado.pedidos.set('11', { id_pedido: '11', id_unidade: '1', status: 'PENDENTE', estoque_integrado: false });
+  estado.pedidos.set('11', { id_pedido: '11', id_unidade: '1', status: 'PENDENTE', valor_total: '5.00', estoque_integrado: false });
   estado.itens.push({ id_pedido: '11', id_produto: '20', quantidade: 3 });
+  estado.pagamentos.set('10', 'APROVADO');
+  estado.pagamentos.set('11', 'APROVADO');
   const respostas = await Promise.all([alterar('CONFIRMADO'), alterar('CONFIRMADO', '11')]);
   assert.deepEqual(respostas.map((r) => r.status).sort(), [200, 409]);
   assert.equal(estado.estoques.get('1').quantidade_atual, 2);
+});
+
+test('pedido positivo sem pagamento aprovado não confirma nem baixa estoque', async () => {
+  const resposta = await alterar('CONFIRMADO');
+  assert.equal(resposta.status, 409);
+  assert.equal(resposta.body.erro.codigo, 'PAGAMENTO_NAO_APROVADO');
+  assert.equal(estado.pedidos.get('10').status, 'PENDENTE');
+  assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [5, 4]);
+  assert.equal(estado.movimentacoes.length, 0);
+  assert.ok(!comandos.some((sql) => sql.startsWith('UPDATE public.estoque')));
+  const bloqueioPedido = comandos.findIndex((sql) => sql.includes('FROM public.pedidos') && sql.includes('FOR UPDATE'));
+  const verificacaoPagamento = comandos.findIndex((sql) => sql.startsWith('SELECT EXISTS') && sql.includes('FROM public.pagamentos'));
+  assert.ok(bloqueioPedido >= 0);
+  assert.ok(verificacaoPagamento > bloqueioPedido);
+});
+
+test('pagamento aprovado parcial não permite confirmar nem iniciar preparação', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
+  estado.pagamentosValores.set('10', '4.99');
+  const confirmar = await alterar('CONFIRMADO');
+  assert.equal(confirmar.status, 409);
+  assert.equal(confirmar.body.erro.codigo, 'PAGAMENTO_NAO_APROVADO');
+  assert.equal(estado.pedidos.get('10').status, 'PENDENTE');
+  assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [5, 4]);
+  assert.equal(estado.movimentacoes.length, 0);
+
+  estado.pedidos.get('10').status = 'CONFIRMADO';
+  estado.pedidos.get('10').estoque_integrado = true;
+  const preparar = await alterar('EM_PREPARACAO');
+  assert.equal(preparar.status, 409);
+  assert.equal(preparar.body.erro.codigo, 'PAGAMENTO_NAO_APROVADO');
+  assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [5, 4]);
+  assert.equal(estado.movimentacoes.length, 0);
+});
+
+test('pedido gratuito pode confirmar e iniciar preparação sem consultar pagamento', async () => {
+  estado.pedidos.get('10').valor_total = '0.00';
+  assert.equal((await alterar('CONFIRMADO')).status, 200);
+  assert.equal((await alterar('EM_PREPARACAO')).status, 200);
+  assert.equal(estado.pedidos.get('10').status, 'EM_PREPARACAO');
+  assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [2, 2]);
+  assert.equal(estado.movimentacoes.length, 2);
+  assert.ok(!comandos.some((sql) => sql.startsWith('SELECT EXISTS') && sql.includes('FROM public.pagamentos')));
+});
+
+test('pedido positivo com pagamento aprovado pode confirmar e iniciar preparação', async () => {
+  estado.pagamentos.set('10', 'APROVADO');
+  assert.equal((await alterar('CONFIRMADO')).status, 200);
+  assert.equal((await alterar('EM_PREPARACAO')).status, 200);
+  assert.equal(estado.pedidos.get('10').status, 'EM_PREPARACAO');
+  assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [2, 2]);
+  assert.equal(estado.movimentacoes.length, 2);
+});
+
+test('pedido positivo exige pagamento aprovado também para iniciar preparação', async () => {
+  estado.pedidos.get('10').status = 'CONFIRMADO';
+  estado.pedidos.get('10').estoque_integrado = true;
+  estado.pagamentos.set('10', 'ESTORNADO');
+  const resposta = await alterar('EM_PREPARACAO');
+  assert.equal(resposta.status, 409);
+  assert.equal(resposta.body.erro.codigo, 'PAGAMENTO_NAO_APROVADO');
+  assert.equal(estado.pedidos.get('10').status, 'CONFIRMADO');
+  assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [5, 4]);
+  assert.equal(estado.movimentacoes.length, 0);
+});
+
+test('total negativo é rejeitado antes de qualquer movimentação de estoque', async () => {
+  estado.pedidos.get('10').valor_total = '-0.01';
+  const resposta = await alterar('CONFIRMADO');
+  assert.equal(resposta.status, 409);
+  assert.equal(resposta.body.erro.codigo, 'TOTAL_PEDIDO_INVALIDO');
+  assert.equal(estado.pedidos.get('10').status, 'PENDENTE');
+  assert.deepEqual([...estado.estoques.values()].map((e) => e.quantidade_atual), [5, 4]);
+  assert.equal(estado.movimentacoes.length, 0);
 });

@@ -1,0 +1,914 @@
+{
+  "info": {
+    "name": "Raízes do Nordeste API",
+    "description": "Requisições de exemplo para os endpoints montados em src/routes/index.js. Substitua IDs de exemplo por registros existentes e use uma API em ambiente autorizado.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sistema",
+      "item": [
+        {
+          "name": "Verificar disponibilidade",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autenticação",
+      "description": "O login é público. Após resposta HTTP 200 com a propriedade token, a coleção guarda o JWT na variável {{token}}.",
+      "item": [
+        {
+          "name": "Entrar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const payload = pm.response.json();",
+                  "  if (payload && typeof payload.token === 'string') {",
+                  "    pm.collectionVariables.set('token', payload.token);",
+                  "  } else {",
+                  "    pm.collectionVariables.unset('token');",
+                  "  }",
+                  "} else {",
+                  "  pm.collectionVariables.unset('token');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"senha\": \"SenhaExemplo123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuários",
+      "description": "As rotas deste grupo exigem perfil ADMINISTRADOR.",
+      "item": [
+        {
+          "name": "Listar usuários",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/usuarios?pagina=1&limite=50"
+          }
+        },
+        {
+          "name": "Consultar usuário",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/usuarios/1"
+          }
+        },
+        {
+          "name": "Cadastrar usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Usuário Exemplo\",\n  \"email\": \"usuario@example.com\",\n  \"senha\": \"SenhaExemplo123!\",\n  \"id_unidade\": \"1\",\n  \"perfil\": \"ATENDENTE\",\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/usuarios"
+          }
+        },
+        {
+          "name": "Substituir usuário",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Usuário Atualizado\",\n  \"email\": \"usuario@example.com\",\n  \"senha\": \"SenhaExemplo123!\",\n  \"id_unidade\": \"1\",\n  \"perfil\": \"ATENDENTE\",\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/usuarios/1"
+          }
+        },
+        {
+          "name": "Desativar usuário",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/usuarios/1"
+          }
+        },
+        {
+          "name": "Desativar usuário (DELETE lógico)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/usuarios/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clientes"
+          }
+        },
+        {
+          "name": "Consultar cliente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clientes/1"
+          }
+        },
+        {
+          "name": "Cadastrar cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Cliente Exemplo\",\n  \"email\": \"cliente@example.com\",\n  \"telefone\": \"81999990000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/clientes"
+          }
+        },
+        {
+          "name": "Atualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Cliente Atualizado\",\n  \"email\": \"cliente@example.com\",\n  \"telefone\": \"81999990000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/clientes/1"
+          }
+        },
+        {
+          "name": "Desativar cliente",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/clientes/1"
+          }
+        },
+        {
+          "name": "Excluir cliente elegível",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/clientes/1"
+          }
+        },
+        {
+          "name": "Rota de teste",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/clientes/teste"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Produtos",
+      "description": "Consultas exigem JWT; alterações exigem ADMINISTRADOR ou GERENTE.",
+      "item": [
+        {
+          "name": "Listar produtos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/produtos"
+          }
+        },
+        {
+          "name": "Consultar produto",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/produtos/1"
+          }
+        },
+        {
+          "name": "Cadastrar produto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Produto Exemplo\",\n  \"descricao\": \"Descrição do produto\",\n  \"preco\": 12.5,\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/produtos"
+          }
+        },
+        {
+          "name": "Atualizar produto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Produto Atualizado\",\n  \"descricao\": \"Descrição do produto\",\n  \"preco\": 12.5,\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/produtos/1"
+          }
+        },
+        {
+          "name": "Excluir produto",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/produtos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unidades",
+      "description": "Consultas exigem JWT; alterações exigem ADMINISTRADOR.",
+      "item": [
+        {
+          "name": "Listar unidades",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/unidades"
+          }
+        },
+        {
+          "name": "Consultar unidade",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/unidades/1"
+          }
+        },
+        {
+          "name": "Cadastrar unidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Matriz\",\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/unidades"
+          }
+        },
+        {
+          "name": "Substituir unidade",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": true,\n  \"cep\": null,\n  \"cidade\": \"Recife\",\n  \"cnpj\": null,\n  \"estado\": \"PE\",\n  \"logradouro\": null,\n  \"nome\": \"Matriz\",\n  \"numero\": null,\n  \"telefone\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/unidades/1"
+          }
+        },
+        {
+          "name": "Desativar unidade",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/unidades/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "description": "Use IDs existentes. Pedidos começam PENDENTE; confirmar pode baixar estoque. Para total positivo, CONFIRMADO e EM_PREPARACAO exigem pagamento APROVADO pelo valor exato; total zero dispensa pagamento.",
+      "item": [
+        {
+          "name": "Listar pedidos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pedidos?pagina=1&limite=50"
+          }
+        },
+        {
+          "name": "Criar pedido pendente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_cliente\": \"1\",\n  \"id_unidade\": \"1\",\n  \"canal_pedido\": \"WEB\",\n  \"itens\": [\n    {\n      \"id_produto\": \"1\",\n      \"quantidade\": 1,\n      \"preco_unitario\": 12.5\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos"
+          }
+        },
+        {
+          "name": "Consultar pedido",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pedidos/1"
+          }
+        },
+        {
+          "name": "Confirmar pedido",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos/1/status"
+          }
+        },
+        {
+          "name": "Iniciar preparação",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"EM_PREPARACAO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos/1/status"
+          }
+        },
+        {
+          "name": "Cancelar pedido por status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CANCELADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos/1/status"
+          }
+        },
+        {
+          "name": "Cancelar pedido (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/pedidos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pagamentos",
+      "description": "Pagamento simulado integral. Para pedidos positivos, valor_pago precisa corresponder exatamente ao total efetivo.",
+      "item": [
+        {
+          "name": "Listar pagamentos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pagamentos?pagina=1&limite=50"
+          }
+        },
+        {
+          "name": "Registrar pagamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_pedido\": \"1\",\n  \"valor_pago\": 12.5,\n  \"forma_pagamento\": \"PIX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pagamentos"
+          }
+        },
+        {
+          "name": "Consultar pagamento",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pagamentos/1"
+          }
+        },
+        {
+          "name": "Estornar pagamento",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/pagamentos/1/estorno"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estoque",
+      "description": "Alterações exigem ADMINISTRADOR ou GERENTE; usuários ficam limitados à unidade conforme as permissões da API.",
+      "item": [
+        {
+          "name": "Listar estoques",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/estoque?pagina=1&limite=50"
+          }
+        },
+        {
+          "name": "Criar estoque",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_unidade\": \"1\",\n  \"id_produto\": \"1\",\n  \"quantidade_minima\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/estoque"
+          }
+        },
+        {
+          "name": "Consultar estoque",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/estoque/1"
+          }
+        },
+        {
+          "name": "Ajustar estoque",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantidade_atual\": 10,\n  \"motivo\": \"Contagem\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/estoque/1"
+          }
+        },
+        {
+          "name": "Listar movimentações",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/estoque/1/movimentacoes?pagina=1&limite=50"
+          }
+        },
+        {
+          "name": "Registrar movimentação",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_movimentacao\": \"ENTRADA\",\n  \"quantidade\": 5,\n  \"motivo\": \"Reposição\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/estoque/1/movimentacoes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Promoções",
+      "description": "Alterações exigem ADMINISTRADOR ou GERENTE.",
+      "item": [
+        {
+          "name": "Listar promoções",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/promocoes?pagina=1&limite=50"
+          }
+        },
+        {
+          "name": "Cadastrar promoção",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome_promocao\": \"Promoção Exemplo\",\n  \"descricao\": null,\n  \"tipo_desconto\": \"PERCENTUAL\",\n  \"valor_desconto\": 10,\n  \"data_inicio\": \"2026-01-01T00:00:00Z\",\n  \"data_fim\": \"2099-01-01T00:00:00Z\",\n  \"ativa\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/promocoes"
+          }
+        },
+        {
+          "name": "Consultar promoção",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/promocoes/1"
+          }
+        },
+        {
+          "name": "Substituir promoção",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome_promocao\": \"Promoção Exemplo\",\n  \"descricao\": null,\n  \"tipo_desconto\": \"PERCENTUAL\",\n  \"valor_desconto\": 10,\n  \"data_inicio\": \"2026-01-01T00:00:00Z\",\n  \"data_fim\": \"2099-01-01T00:00:00Z\",\n  \"ativa\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/promocoes/1"
+          }
+        },
+        {
+          "name": "Desativar promoção",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/promocoes/1"
+          }
+        },
+        {
+          "name": "Consultar preço promocional",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/promocoes/preco/1"
+          }
+        },
+        {
+          "name": "Listar produtos associados",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/promocoes/1/produtos?pagina=1&limite=50"
+          }
+        },
+        {
+          "name": "Associar produto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_produto\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/promocoes/1/produtos"
+          }
+        },
+        {
+          "name": "Alterar associação",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/promocoes/1/produtos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fidelidade",
+      "item": [
+        {
+          "name": "Consultar saldo e consentimento",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/fidelidade/1"
+          }
+        },
+        {
+          "name": "Listar movimentações",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/fidelidade/1/movimentacoes?pagina=1&limite=50"
+          }
+        },
+        {
+          "name": "Alterar consentimento",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consentimento\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/fidelidade/1/consentimento"
+          }
+        },
+        {
+          "name": "Resgatar pontos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "resgate-exemplo-1"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pontos\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/fidelidade/1/resgates"
+          }
+        }
+      ]
+    }
+  ]
+}

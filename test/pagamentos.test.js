@@ -25,7 +25,8 @@ async function consultar(sql, values, estado) {
     return { rows: pedido ? [{ ...pedido }] : [] };
   }
   if (sql.startsWith('SELECT EXISTS') && sql.includes('FROM public.pagamentos')) {
-    return { rows: [{ existe: [...estado.pagamentos.values()].some((p) => p.id_pedido === values[0] && p.status_pagamento === 'APROVADO') }] };
+    return { rows: [{ existe: [...estado.pagamentos.values()].some((p) => p.id_pedido === values[0]
+      && p.status_pagamento === 'APROVADO' && (values[1] == null || p.valor_pago === values[1])) }] };
   }
   if (sql.includes('FROM public.movimentacoes_estoque m')) return { rows: [] };
   if (sql.includes('FROM public.itens_pedido')) {
@@ -212,11 +213,17 @@ test('estorno respeita unidade e recusa pedido após confirmação ou inexistent
   assert.equal(pagamentos.get('1').status_pagamento, 'APROVADO');
 });
 
-test('pedido sem pagamento pode ser cancelado e pagamento aprovado não impede confirmação', async () => {
+test('pedido sem pagamento pode ser cancelado, mas não confirmado; pagamento aprovado permite confirmar', async () => {
   pedidos.get('11').status = 'PENDENTE';
   const cancelar = await request('/api/pedidos/11', { method: 'DELETE' });
   assert.equal(cancelar.status, 200);
   assert.equal(cancelar.body.status, 'CANCELADO');
+  const semPagamento = await request('/api/pedidos/10/status', {
+    method: 'PATCH', usuario: '3', body: { status: 'CONFIRMADO' }
+  });
+  assert.equal(semPagamento.status, 409);
+  assert.equal(semPagamento.body.erro.codigo, 'PAGAMENTO_NAO_APROVADO');
+  assert.equal(pedidos.get('10').status, 'PENDENTE');
   await request('/api/pagamentos', {
     method: 'POST', usuario: '3', body: { id_pedido: '10', valor_pago: 12.3, forma_pagamento: 'PIX' }
   });
@@ -225,4 +232,24 @@ test('pedido sem pagamento pode ser cancelado e pagamento aprovado não impede c
   });
   assert.equal(confirmar.status, 200);
   assert.equal(confirmar.body.status, 'CONFIRMADO');
+  assert.equal((await request('/api/pagamentos/1/estorno', { method: 'PATCH', usuario: '2' })).status, 200);
+  const aposEstorno = await request('/api/pedidos/10/status', {
+    method: 'PATCH', usuario: '3', body: { status: 'EM_PREPARACAO' }
+  });
+  assert.equal(aposEstorno.status, 409);
+  assert.equal(aposEstorno.body.erro.codigo, 'PAGAMENTO_NAO_APROVADO');
+  assert.equal(pedidos.get('10').status, 'CONFIRMADO');
+});
+
+test('pagamento aprovado parcial não satisfaz a confirmação do pedido', async () => {
+  pagamentos.set('1', {
+    id_pagamento: '1', id_pedido: '10', valor_pago: '12.29',
+    forma_pagamento: 'PIX', status_pagamento: 'APROVADO'
+  });
+  const confirmar = await request('/api/pedidos/10/status', {
+    method: 'PATCH', usuario: '3', body: { status: 'CONFIRMADO' }
+  });
+  assert.equal(confirmar.status, 409);
+  assert.equal(confirmar.body.erro.codigo, 'PAGAMENTO_NAO_APROVADO');
+  assert.equal(pedidos.get('10').status, 'PENDENTE');
 });

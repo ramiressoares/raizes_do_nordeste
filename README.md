@@ -26,7 +26,7 @@ O exemplo de `DATABASE_URL` é ilustrativo. O executor de migrations aceita some
 
 ## Pedidos e estoque
 
-Confirmar um pedido baixa o estoque de cada produto da unidade e registra as saídas na mesma transação. Estoque ausente ou insuficiente impede a confirmação com resposta 409. Cancelar um pedido confirmado devolve as baixas vinculadas; cancelar um pedido pendente não movimenta estoque. A integração requer a migration `006_pedidos_estoque.sql`, ainda não aplicada nesta revisão.
+Pedidos são criados como `PENDENTE` sem baixa de estoque. Para confirmar um pedido com total acima de R$ 0,00, é necessário registrar antes um pagamento aprovado cujo valor seja exatamente igual ao total efetivo; total exatamente R$ 0,00 dispensa pagamento, e total negativo é rejeitado. Confirmar exige estoque suficiente e baixa os itens uma única vez, na mesma transação da mudança de status. Iniciar a preparação também exige pagamento aprovado pelo valor exato do pedido quando o total for positivo. Cancelar um pedido confirmado devolve as baixas vinculadas; cancelar um pedido pendente não movimenta estoque. A integração requer a migration `006_pedidos_estoque.sql`, ainda não aplicada nesta revisão.
 
 Pedidos legados sem baixa integrada nem movimentações vinculadas podem ser cancelados sem devolver estoque automaticamente. Isso não prova que nunca houve baixa manual: revise esses casos antes da implantação. Pedidos integrados com histórico ausente ou divergente retornam 409. A migration não reconstrói histórico nem ajusta saldos.
 

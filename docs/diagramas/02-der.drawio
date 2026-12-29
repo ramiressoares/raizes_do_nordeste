@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net" modified="2026-12-26T22:15:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="der" name="02 - DER">
+    <mxGraphModel dx="1960" dy="1450" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1960" pageHeight="1450" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Raízes do Nordeste — Diagrama Entidade-Relacionamento" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=30;fontStyle=1;fontColor=#18324B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1850" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Esquema conforme migrations 001–006; tipos indicados como PostgreSQL. Regras exclusivas da aplicação estão anotadas." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#52677A;" vertex="1" parent="1">
+          <mxGeometry x="42" y="76" width="1850" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="clientes" value="&lt;b&gt;CLIENTES&lt;/b&gt;&lt;br&gt;PK id_cliente BIGINT IDENTITY&lt;br&gt;nome VARCHAR(120) NOT NULL&lt;br&gt;cpf, telefone, email&lt;br&gt;data_cadastro, ativo&lt;br&gt;UNIQUE LOWER(email)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#5B88AA;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="35" y="150" width="340" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="pedidos" value="&lt;b&gt;PEDIDOS&lt;/b&gt;&lt;br&gt;PK id_pedido BIGINT IDENTITY&lt;br&gt;FK id_cliente BIGINT NULL&lt;br&gt;FK id_unidade BIGINT NOT NULL&lt;br&gt;data_hora, status VARCHAR(20) CHECK&lt;br&gt;canal_pedido VARCHAR(10) CHECK&lt;br&gt;valor_total NUMERIC(10,2) CHECK &gt;= 0&lt;br&gt;estoque_integrado BOOLEAN [006]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="425" y="140" width="350" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="itens" value="&lt;b&gt;ITENS_PEDIDO&lt;/b&gt;&lt;br&gt;PK id_item_pedido BIGINT IDENTITY&lt;br&gt;FK id_pedido BIGINT NOT NULL&lt;br&gt;FK id_produto BIGINT NOT NULL&lt;br&gt;quantidade INTEGER &gt; 0&lt;br&gt;preco_unitario, subtotal NUMERIC(10,2)&lt;br&gt;preco_original, percentual_desconto [002]&lt;br&gt;UNIQUE (id_pedido, id_produto)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="825" y="140" width="350" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="produtos" value="&lt;b&gt;PRODUTOS&lt;/b&gt;&lt;br&gt;PK id_produto BIGINT IDENTITY&lt;br&gt;nome VARCHAR(120) NOT NULL&lt;br&gt;descricao TEXT&lt;br&gt;preco NUMERIC(10,2) CHECK &gt;= 0&lt;br&gt;categoria, ativo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#5B88AA;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1225" y="150" width="330" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="unidades" value="&lt;b&gt;UNIDADES&lt;/b&gt;&lt;br&gt;PK id_unidade BIGINT&lt;br&gt;nome, cnpj, telefone&lt;br&gt;logradouro, numero, cidade&lt;br&gt;estado, cep, ativo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#5B88AA;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1605" y="150" width="320" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="fidelidade" value="&lt;b&gt;FIDELIDADE&lt;/b&gt;&lt;br&gt;PK id_fidelidade BIGINT IDENTITY&lt;br&gt;FK id_cliente BIGINT UNIQUE&lt;br&gt;pontos_saldo INTEGER CHECK &gt;= 0&lt;br&gt;consentimento, data_consentimento&lt;br&gt;data_atualizacao" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9FA;strokeColor=#9270B0;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="35" y="500" width="340" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="pagamentos" value="&lt;b&gt;PAGAMENTOS&lt;/b&gt;&lt;br&gt;PK id_pagamento BIGINT IDENTITY&lt;br&gt;FK id_pedido BIGINT UNIQUE NOT NULL&lt;br&gt;valor_pago NUMERIC(10,2) CHECK &gt;= 0&lt;br&gt;forma_pagamento VARCHAR(20) CHECK&lt;br&gt;status_pagamento VARCHAR(20): APROVADO/ESTORNADO&lt;br&gt;transacao_gateway, data_pagamento" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9FA;strokeColor=#9270B0;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="425" y="500" width="350" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="usuarios" value="&lt;b&gt;USUARIOS&lt;/b&gt;&lt;br&gt;PK id_usuario BIGINT&lt;br&gt;FK id_unidade BIGINT NULL&lt;br&gt;nome, email UNIQUE LOWER(email)&lt;br&gt;senha_hash, ativo, data_cadastro&lt;br&gt;perfil CHECK: ADMINISTRADOR, GERENTE,&lt;br&gt;ATENDENTE, COZINHA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0D6;strokeColor=#C08A32;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="825" y="500" width="350" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="estoque" value="&lt;b&gt;ESTOQUE&lt;/b&gt;&lt;br&gt;PK id_estoque BIGINT IDENTITY&lt;br&gt;FK id_unidade BIGINT NOT NULL&lt;br&gt;FK id_produto BIGINT NOT NULL&lt;br&gt;quantidade_atual, quantidade_minima INTEGER&lt;br&gt;data_atualizacao&lt;br&gt;UNIQUE (id_unidade, id_produto)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1225" y="500" width="330" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="mov-estoque" value="&lt;b&gt;MOVIMENTACOES_ESTOQUE&lt;/b&gt;&lt;br&gt;PK id_movimentacao BIGINT IDENTITY&lt;br&gt;FK id_estoque BIGINT NOT NULL&lt;br&gt;FK id_pedido BIGINT NULL [006]&lt;br&gt;tipo_movimentacao: ENTRADA/SAIDA&lt;br&gt;quantidade, motivo, data_movimentacao&lt;br&gt;UNIQUE parcial pedido/estoque/tipo [006]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F2E6;strokeColor=#5A9A69;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1605" y="500" width="320" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="mov-fidelidade" value="&lt;b&gt;MOVIMENTACOES_FIDELIDADE&lt;/b&gt; [003]&lt;br&gt;PK id_movimentacao_fidelidade BIGINT IDENTITY&lt;br&gt;FK id_fidelidade BIGINT NOT NULL&lt;br&gt;FK id_pagamento BIGINT NULL; FK id_usuario BIGINT NOT NULL&lt;br&gt;tipo: ACUMULO/RESGATE/ESTORNO; pontos &gt; 0&lt;br&gt;chave_idempotencia, fidelidade_apos [004/005]&lt;br&gt;RESGATE não referencia pagamento" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9FA;strokeColor=#9270B0;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="425" y="900" width="390" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="promocoes" value="&lt;b&gt;PROMOCOES&lt;/b&gt;&lt;br&gt;PK id_promocao BIGINT IDENTITY&lt;br&gt;nome_promocao, descricao&lt;br&gt;tipo_desconto VARCHAR(20): PERCENTUAL&lt;br&gt;valor_desconto NUMERIC(5,2) 0 &lt; valor &lt;= 100&lt;br&gt;data_inicio, data_fim TIMESTAMPTZ&lt;br&gt;ativa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0D6;strokeColor=#C08A32;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="865" y="900" width="350" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="promocao-produto" value="&lt;b&gt;PROMOCAO_PRODUTO&lt;/b&gt;&lt;br&gt;PK id_promocao_produto BIGINT IDENTITY&lt;br&gt;FK id_promocao BIGINT NOT NULL&lt;br&gt;FK id_produto BIGINT NOT NULL&lt;br&gt;data_aplicacao, ativo&lt;br&gt;UNIQUE parcial por promoção/produto ativo [002]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0D6;strokeColor=#C08A32;fontSize=14;fontColor=#18324B;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="900" width="390" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-client-order" value="0..1 cliente / 0..N pedidos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#52677A;fontColor=#31465A;fontSize=12;endArrow=none;" edge="1" parent="1" source="clientes" target="pedidos">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-order-item" value="1 pedido / 1..N itens na aplicação" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#52677A;fontColor=#31465A;fontSize=12;endArrow=none;" edge="1" parent="1" source="pedidos" target="itens">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-item-product" value="0..N itens / 1 produto" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#52677A;fontColor=#31465A;fontSize=12;endArrow=none;" edge="1" parent="1" source="itens" target="produtos">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-order-payment" value="0..1 pagamento por pedido" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9270B0;fontColor=#604B78;fontSize=12;endArrow=none;" edge="1" parent="1" source="pedidos" target="pagamentos">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-client-loyalty" value="0..1 fidelidade por cliente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9270B0;fontColor=#604B78;fontSize=12;endArrow=none;" edge="1" parent="1" source="clientes" target="fidelidade">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-loyalty-mov" value="1 fidelidade / 0..N movimentações" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9270B0;fontColor=#604B78;fontSize=12;endArrow=none;" edge="1" parent="1" source="fidelidade" target="mov-fidelidade">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-user-mov" value="1 usuário / 0..N movimentações" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C08A32;fontColor=#604B21;fontSize=12;endArrow=none;" edge="1" parent="1" source="usuarios" target="mov-fidelidade">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-payment-mov" value="0..2; no máximo 1 ACUMULO e 1 ESTORNO por pagamento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9270B0;fontColor=#604B78;fontSize=12;endArrow=none;" edge="1" parent="1" source="pagamentos" target="mov-fidelidade">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-unit-order" value="1 unidade / 0..N pedidos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#52677A;fontColor=#31465A;fontSize=12;endArrow=none;" edge="1" parent="1" source="unidades" target="pedidos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1580" y="430"/>
+              <mxPoint x="600" y="430"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-unit-stock" value="1 unidade / 0..N estoques" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#5A9A69;fontColor=#315C3A;fontSize=12;endArrow=none;" edge="1" parent="1" source="unidades" target="estoque">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-product-stock" value="1 produto / 0..N estoques" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#5A9A69;fontColor=#315C3A;fontSize=12;endArrow=none;" edge="1" parent="1" source="produtos" target="estoque">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-stock-mov" value="1 estoque / 0..N movimentos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#5A9A69;fontColor=#315C3A;fontSize=12;endArrow=none;" edge="1" parent="1" source="estoque" target="mov-estoque">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-unit-user" value="0..1 unidade por usuário; ADMINISTRADOR pode não ter unidade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C08A32;fontColor=#604B21;fontSize=12;endArrow=none;" edge="1" parent="1" source="unidades" target="usuarios">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1580" y="800"/>
+              <mxPoint x="1000" y="800"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-promo-assoc" value="1 promoção / 0..N associações" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C08A32;fontColor=#604B21;fontSize=12;endArrow=none;" edge="1" parent="1" source="promocoes" target="promocao-produto">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-product-assoc" value="1 produto / 0..N associações" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C08A32;fontColor=#604B21;fontSize=12;endArrow=none;" edge="1" parent="1" source="produtos" target="promocao-produto">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1940" y="370"/>
+              <mxPoint x="1940" y="850"/>
+              <mxPoint x="1460" y="850"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Tipos são VARCHAR com CHECK (não PostgreSQL ENUM). O banco permite pedido sem itens; o service exige ao menos um. Pagamento não é obrigatório no cadastro do pedido." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E8;strokeColor=#D4B66B;fontSize=14;fontColor=#604B21;" vertex="1" parent="1">
+          <mxGeometry x="35" y="1220" width="1890" height="125" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -134,14 +134,14 @@ module.exports = {
     '/api/pedidos/{id}/status': {
       patch: operacao('Pedidos', 'Alterar status do pedido', {
         parameters: [id()], body: { status: 'CONFIRMADO' }, conflito: true,
-        description: 'Administrador, gerente, atendente ou cozinha; cancelamento não é permitido para cozinha. Ao confirmar, baixa os itens do estoque da unidade e retorna 409 se o saldo for insuficiente. Ao cancelar, devolve baixas integradas; pedidos legados sem vínculo não geram devolução automática. Histórico integrado ausente ou divergente retorna 409. Requer a migration 006.'
+        description: 'Administrador, gerente, atendente ou cozinha; cancelamento não é permitido para cozinha. Para total positivo, confirmar ou iniciar preparação exige pagamento aprovado cujo valor seja exatamente igual ao total do pedido; total exatamente zero dispensa pagamento. Total negativo, pagamento parcial ou ausência de pagamento aprovado retorna 409. Ao confirmar, baixa os itens do estoque da unidade e retorna 409 se o saldo for insuficiente. Ao cancelar, devolve baixas integradas; pedidos legados sem vínculo não geram devolução automática. Histórico integrado ausente ou divergente retorna 409. Requer a migration 006.'
       })
     },
     '/api/pagamentos': {
       get: operacao('Pagamentos', 'Listar pagamentos', { parameters: paginacao }),
       post: operacao('Pagamentos', 'Registrar pagamento simulado', {
         status: 201, body: { id_pedido: '1', valor_pago: 12.5, forma_pagamento: 'PIX' }, conflito: true,
-        description: 'Administrador, gerente ou atendente; valor deve corresponder ao total do pedido. A resposta inclui o status e os pontos de fidelidade; sem taxa configurada ou consentimento não há acúmulo.'
+        description: 'Administrador, gerente ou atendente; valor deve corresponder exatamente ao total do pedido. O pagamento é aprovado integralmente ou rejeitado. A resposta inclui o status e os pontos de fidelidade; sem taxa configurada ou consentimento não há acúmulo.'
       })
     },
     '/api/pagamentos/{id}': {

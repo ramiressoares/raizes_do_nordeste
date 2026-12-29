@@ -40,11 +40,12 @@ async function estornar(id, client) {
   return result.rows[0];
 }
 
-async function existeAprovado(idPedido, client) {
+async function existeAprovado(idPedido, client, valorEsperado = null) {
   const result = await client.query(
     `SELECT EXISTS (SELECT 1 FROM public.pagamentos
-     WHERE id_pedido = $1 AND status_pagamento = 'APROVADO') AS existe`,
-    [idPedido]
+     WHERE id_pedido = $1 AND status_pagamento = 'APROVADO'
+       AND ($2::numeric IS NULL OR valor_pago = $2::numeric)) AS existe`,
+    [idPedido, valorEsperado]
   );
   return result.rows[0].existe;
 }

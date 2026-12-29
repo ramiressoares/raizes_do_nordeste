@@ -42,6 +42,16 @@ function valorDecimal(centavos) {
   return `${centavos / 100n}.${String(centavos % 100n).padStart(2, '0')}`;
 }
 
+function valorEmCentavos(valor) {
+  if (typeof valor !== 'string' || !/^-?\d+(?:\.\d{1,2})?$/.test(valor)) {
+    throw new AppError(409, 'TOTAL_PEDIDO_INVALIDO', 'O total do pedido é inválido.');
+  }
+  const negativo = valor.startsWith('-');
+  const [reais, centavos = ''] = (negativo ? valor.slice(1) : valor).split('.');
+  const total = BigInt(reais) * 100n + BigInt(centavos.padEnd(2, '0'));
+  return negativo ? -total : total;
+}
+
 const transicoesPermitidas = {
   PENDENTE: ['CONFIRMADO', 'CANCELADO'],
   CONFIRMADO: ['EM_PREPARACAO', 'CANCELADO'],
@@ -178,6 +188,15 @@ async function alterarStatus(rawId, rawStatus, usuario) {
     if (!pedido) throw notFound('Pedido não encontrado.');
     assertUnit(usuario, pedido.id_unidade);
     validarTransicao(pedido.status, status);
+    if (status === 'CONFIRMADO' || status === 'EM_PREPARACAO') {
+      const total = valorEmCentavos(pedido.valor_total);
+      if (total < 0n) {
+        throw new AppError(409, 'TOTAL_PEDIDO_INVALIDO', 'O total do pedido não pode ser negativo.');
+      }
+      if (total > 0n && !await pagamentosRepository.existeAprovado(id, client, pedido.valor_total)) {
+        throw new AppError(409, 'PAGAMENTO_NAO_APROVADO', 'O pedido exige pagamento integral aprovado antes desta transição.');
+      }
+    }
     if (status === 'CANCELADO' && await pagamentosRepository.existeAprovado(id, client)) {
       throw new AppError(409, 'PAGAMENTO_APROVADO', 'Estorne o pagamento antes de cancelar o pedido.');
     }
