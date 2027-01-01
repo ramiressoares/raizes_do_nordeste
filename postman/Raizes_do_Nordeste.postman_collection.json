@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Raízes do Nordeste API",
-    "description": "Requisições de exemplo para os endpoints montados em src/routes/index.js. Substitua IDs de exemplo por registros existentes e use uma API em ambiente autorizado.",
+    "description": "Coleção de exemplos e fluxos encadeados para src/routes/index.js. Prepare Clientes, Produtos, Unidades e Estoque antes de executar Pedidos. Pagamentos são simulados pela API: APROVADO confirma o pagamento, mas não garante acúmulo de pontos; não há integração com gateway.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -22,6 +22,291 @@
     },
     {
       "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emailLogin",
+      "value": "usuario@example.com",
+      "type": "string"
+    },
+    {
+      "key": "senhaLogin",
+      "value": "SenhaExemplo123!",
+      "type": "string"
+    },
+    {
+      "key": "senhaInvalida",
+      "value": "SenhaIncorreta123!",
+      "type": "string"
+    },
+    {
+      "key": "usuarioId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clienteId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clienteSemPontosId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clienteSemPontosConsentidoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "produtoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "unidadeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "estoqueId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "paginaEstoqueConsulta",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "estoqueBuscaConcluida",
+      "value": "false",
+      "type": "string"
+    },
+    {
+      "key": "estoqueContextoUnidadeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "estoqueContextoProdutoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "estoqueConsultaUnidadeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "estoqueConsultaProdutoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "estoqueEntradaPreparacaoRegistradaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoStatus",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pagamentoAprovado",
+      "value": "false",
+      "type": "string"
+    },
+    {
+      "key": "valorPedido",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pagamentoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoCancelamentoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoCancelamentoStatus",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pagamentoCancelamentoAprovado",
+      "value": "false",
+      "type": "string"
+    },
+    {
+      "key": "valorPedidoCancelamento",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pagamentoCancelamentoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoDeleteId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoNegativoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "valorPedidoNegativo",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "promocaoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "associacaoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "precoProduto",
+      "value": "12.5",
+      "type": "string"
+    },
+    {
+      "key": "quantidadePedido",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "quantidadeEstoqueInicial",
+      "value": "20",
+      "type": "string"
+    },
+    {
+      "key": "quantidadeMinimaEstoque",
+      "value": "5",
+      "type": "string"
+    },
+    {
+      "key": "pontosResgate",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "chaveResgate",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "percentualDesconto",
+      "value": "10",
+      "type": "string"
+    },
+    {
+      "key": "dataInicioPromocao",
+      "value": "2026-01-01T00:00:00Z",
+      "type": "string"
+    },
+    {
+      "key": "dataFimPromocao",
+      "value": "2099-01-01T00:00:00Z",
+      "type": "string"
+    },
+    {
+      "key": "valorPagamentoIncorreto",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "quantidadeEstoqueNegativa",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "saldoEstoqueAtual",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pontosSaldo",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "consentimentoFidelidade",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "fidelidadeClienteId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "resultadoAcumuloFidelidade",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pontosAcumulados",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "resultadoAcumuloCancelamento",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emailClienteSemPontos",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "chaveResgateSemConsentimento",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "chaveResgateSaldoInsuficiente",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "repetirResgate",
+      "value": "false",
+      "type": "string"
+    },
+    {
+      "key": "pontosResgateSemSaldo",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "novoUsuarioEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "novoClienteEmail",
       "value": "",
       "type": "string"
     }
@@ -81,7 +366,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"senha\": \"SenhaExemplo123!\"\n}",
+              "raw": "{\n  \"email\": \"{{emailLogin}}\",\n  \"senha\": \"{{senhaLogin}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -94,21 +379,107 @@
       ]
     },
     {
+      "name": "Unidades",
+      "description": "Prepare ou selecione a unidade antes do estoque e dos pedidos. Consultas exigem JWT; alterações exigem ADMINISTRADOR.",
+      "item": [
+        {
+          "name": "Listar unidades",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/unidades"
+          }
+        },
+        {
+          "name": "Cadastrar unidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Matriz\",\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/unidades"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('unidadeId');",
+                  "pm.collectionVariables.unset('estoqueId');",
+                  "pm.collectionVariables.unset('saldoEstoqueAtual');",
+                  "pm.collectionVariables.unset('estoqueContextoUnidadeId');",
+                  "pm.collectionVariables.unset('estoqueContextoProdutoId');",
+                  "pm.collectionVariables.unset('estoqueConsultaUnidadeId');",
+                  "pm.collectionVariables.unset('estoqueConsultaProdutoId');",
+                  "pm.collectionVariables.set('estoqueBuscaConcluida', 'false');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const unidade = pm.response.json();",
+                  "if (pm.response.code !== 201 || unidade?.id_unidade == null) throw new Error('Resposta sem id_unidade.');",
+                  "pm.collectionVariables.set('unidadeId', String(unidade.id_unidade));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar unidade",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/unidades/{{unidadeId}}"
+          }
+        },
+        {
+          "name": "Substituir unidade",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": true,\n  \"cep\": null,\n  \"cidade\": \"Recife\",\n  \"cnpj\": null,\n  \"estado\": \"PE\",\n  \"logradouro\": null,\n  \"nome\": \"Matriz\",\n  \"numero\": null,\n  \"telefone\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/unidades/{{unidadeId}}"
+          }
+        }
+      ]
+    },
+    {
       "name": "Usuários",
-      "description": "As rotas deste grupo exigem perfil ADMINISTRADOR.",
+      "description": "As rotas deste grupo exigem perfil ADMINISTRADOR. Para cadastrar usuário não administrador, crie/selecione primeiro uma unidade.",
       "item": [
         {
           "name": "Listar usuários",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/usuarios?pagina=1&limite=50"
-          }
-        },
-        {
-          "name": "Consultar usuário",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/usuarios/1"
           }
         },
         {
@@ -123,7 +494,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Usuário Exemplo\",\n  \"email\": \"usuario@example.com\",\n  \"senha\": \"SenhaExemplo123!\",\n  \"id_unidade\": \"1\",\n  \"perfil\": \"ATENDENTE\",\n  \"ativo\": true\n}",
+              "raw": "{\n  \"nome\": \"Usuário Exemplo\",\n  \"email\": \"{{novoUsuarioEmail}}\",\n  \"senha\": \"{{senhaLogin}}\",\n  \"id_unidade\": \"{{unidadeId}}\",\n  \"perfil\": \"ATENDENTE\",\n  \"ativo\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -131,6 +502,37 @@
               }
             },
             "url": "{{baseUrl}}/api/usuarios"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('unidadeId')) throw new Error('Crie ou selecione uma unidade antes de cadastrar usuário.');",
+                  "pm.collectionVariables.unset('usuarioId');",
+                  "pm.collectionVariables.set('novoUsuarioEmail', `usuario-${pm.variables.replaceIn('{{$guid}}')}@example.com`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const usuario = pm.response.json();",
+                  "if (pm.response.code !== 201 || usuario?.id_usuario == null) throw new Error('Resposta sem id_usuario.');",
+                  "pm.collectionVariables.set('usuarioId', String(usuario.id_usuario));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar usuário",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}"
           }
         },
         {
@@ -145,62 +547,27 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Usuário Atualizado\",\n  \"email\": \"usuario@example.com\",\n  \"senha\": \"SenhaExemplo123!\",\n  \"id_unidade\": \"1\",\n  \"perfil\": \"ATENDENTE\",\n  \"ativo\": true\n}",
+              "raw": "{\n  \"nome\": \"Usuário Atualizado\",\n  \"email\": \"{{novoUsuarioEmail}}\",\n  \"senha\": \"{{senhaLogin}}\",\n  \"id_unidade\": \"{{unidadeId}}\",\n  \"perfil\": \"ATENDENTE\",\n  \"ativo\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "url": "{{baseUrl}}/api/usuarios/1"
-          }
-        },
-        {
-          "name": "Desativar usuário",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ativo\": false\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/api/usuarios/1"
-          }
-        },
-        {
-          "name": "Desativar usuário (DELETE lógico)",
-          "request": {
-            "method": "DELETE",
-            "url": "{{baseUrl}}/api/usuarios/1"
+            "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}"
           }
         }
       ]
     },
     {
       "name": "Clientes",
+      "description": "Crie ou selecione o cliente antes de criar pedidos. Para tentar acumular pontos, registre e confirme o consentimento antes do pagamento simulado; o acúmulo ainda depende da taxa configurada.",
       "item": [
         {
           "name": "Listar clientes",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/clientes"
-          }
-        },
-        {
-          "name": "Consultar cliente",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/clientes/1"
           }
         },
         {
@@ -215,7 +582,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Cliente Exemplo\",\n  \"email\": \"cliente@example.com\",\n  \"telefone\": \"81999990000\"\n}",
+              "raw": "{\n  \"nome\": \"Cliente Exemplo\",\n  \"email\": \"{{novoClienteEmail}}\",\n  \"telefone\": \"81999990000\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -223,6 +590,102 @@
               }
             },
             "url": "{{baseUrl}}/api/clientes"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('clienteId');",
+                  "pm.collectionVariables.unset('pontosSaldo');",
+                  "pm.collectionVariables.unset('consentimentoFidelidade');",
+                  "pm.collectionVariables.unset('fidelidadeClienteId');",
+                  "const estadoResgate = pm.collectionVariables.get('resgatePendente');",
+                  "const resgatePendente = estadoResgate === 'true' || (estadoResgate !== 'false' && ['resgateOriginalChave', 'resgateOriginalClienteId', 'resgateOriginalPontos'].some((key) => pm.collectionVariables.get(key)));",
+                  "if (!resgatePendente) {",
+                  "  pm.collectionVariables.unset('chaveResgate');",
+                  "  pm.collectionVariables.set('repetirResgate', 'false');",
+                  "}",
+                  "pm.collectionVariables.set('novoClienteEmail', `cliente-${pm.variables.replaceIn('{{$guid}}')}@example.com`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const cliente = pm.response.json();",
+                  "if (pm.response.code !== 201 || cliente?.id_cliente == null) throw new Error('Resposta sem id_cliente.');",
+                  "pm.collectionVariables.set('clienteId', String(cliente.id_cliente));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar cliente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clientes/{{clienteId}}"
+          }
+        },
+        {
+          "name": "Registrar e confirmar consentimento antes do pagamento",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('consentimentoFidelidade');",
+                  "pm.collectionVariables.unset('fidelidadeClienteId');",
+                  "pm.collectionVariables.unset('pontosSaldo');",
+                  "if (!pm.collectionVariables.get('clienteId')) throw new Error('Crie ou selecione um cliente antes de registrar consentimento.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let consentimento = null;",
+                  "if (pm.response.code === 200) consentimento = pm.response.json()?.consentimento;",
+                  "pm.test('Consentimento ativo foi confirmado pela API', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(consentimento).to.eql(true);",
+                  "});",
+                  "if (consentimento === true) {",
+                  "  pm.collectionVariables.set('consentimentoFidelidade', 'true');",
+                  "  pm.collectionVariables.set('fidelidadeClienteId', String(pm.collectionVariables.get('clienteId')));",
+                  "} else {",
+                  "  pm.collectionVariables.unset('consentimentoFidelidade');",
+                  "  pm.collectionVariables.unset('fidelidadeClienteId');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consentimento\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/fidelidade/{{clienteId}}/consentimento"
           }
         },
         {
@@ -237,43 +700,14 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Cliente Atualizado\",\n  \"email\": \"cliente@example.com\",\n  \"telefone\": \"81999990000\"\n}",
+              "raw": "{\n  \"nome\": \"Cliente Atualizado\",\n  \"email\": \"{{novoClienteEmail}}\",\n  \"telefone\": \"81999990000\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "url": "{{baseUrl}}/api/clientes/1"
-          }
-        },
-        {
-          "name": "Desativar cliente",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ativo\": false\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/api/clientes/1"
-          }
-        },
-        {
-          "name": "Excluir cliente elegível",
-          "request": {
-            "method": "DELETE",
-            "url": "{{baseUrl}}/api/clientes/1"
+            "url": "{{baseUrl}}/api/clientes/{{clienteId}}"
           }
         },
         {
@@ -302,20 +736,13 @@
     },
     {
       "name": "Produtos",
-      "description": "Consultas exigem JWT; alterações exigem ADMINISTRADOR ou GERENTE.",
+      "description": "Prepare ou selecione o produto antes do estoque e dos pedidos. Consultas exigem JWT; alterações exigem ADMINISTRADOR ou GERENTE.",
       "item": [
         {
           "name": "Listar produtos",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/produtos"
-          }
-        },
-        {
-          "name": "Consultar produto",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/produtos/1"
           }
         },
         {
@@ -330,7 +757,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Produto Exemplo\",\n  \"descricao\": \"Descrição do produto\",\n  \"preco\": 12.5,\n  \"ativo\": true\n}",
+              "raw": "{\n  \"nome\": \"Produto Exemplo\",\n  \"descricao\": \"Descrição do produto\",\n  \"preco\": {{precoProduto}},\n  \"ativo\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -338,6 +765,43 @@
               }
             },
             "url": "{{baseUrl}}/api/produtos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('produtoId');",
+                  "pm.collectionVariables.unset('estoqueId');",
+                  "pm.collectionVariables.unset('saldoEstoqueAtual');",
+                  "pm.collectionVariables.unset('estoqueContextoUnidadeId');",
+                  "pm.collectionVariables.unset('estoqueContextoProdutoId');",
+                  "pm.collectionVariables.unset('estoqueConsultaUnidadeId');",
+                  "pm.collectionVariables.unset('estoqueConsultaProdutoId');",
+                  "pm.collectionVariables.set('estoqueBuscaConcluida', 'false');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const produto = pm.response.json();",
+                  "if (pm.response.code !== 201 || produto?.id_produto == null) throw new Error('Resposta sem id_produto.');",
+                  "pm.collectionVariables.set('produtoId', String(produto.id_produto));",
+                  "if (produto.preco != null) pm.collectionVariables.set('precoProduto', String(produto.preco));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar produto",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/produtos/{{produtoId}}"
           }
         },
         {
@@ -352,45 +816,119 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Produto Atualizado\",\n  \"descricao\": \"Descrição do produto\",\n  \"preco\": 12.5,\n  \"ativo\": true\n}",
+              "raw": "{\n  \"nome\": \"Produto Atualizado\",\n  \"descricao\": \"Descrição do produto\",\n  \"preco\": {{precoProduto}},\n  \"ativo\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "url": "{{baseUrl}}/api/produtos/1"
-          }
-        },
-        {
-          "name": "Excluir produto",
-          "request": {
-            "method": "DELETE",
-            "url": "{{baseUrl}}/api/produtos/1"
+            "url": "{{baseUrl}}/api/produtos/{{produtoId}}"
           }
         }
       ]
     },
     {
-      "name": "Unidades",
-      "description": "Consultas exigem JWT; alterações exigem ADMINISTRADOR.",
+      "name": "Estoque — preparação para pedidos",
+      "description": "Execute depois de preparar cliente, produto e unidade, antes de confirmar pedidos. A busca percorre as páginas desde a primeira até encontrar o estoque da combinação unidade/produto ou chegar ao fim. A entrada de preparação é registrada uma vez por estoque; para uma entrada adicional intencional, limpe estoqueEntradaPreparacaoRegistradaId antes de executá-la. Requer perfil ADMINISTRADOR ou GERENTE.",
       "item": [
         {
-          "name": "Listar unidades",
+          "name": "Localizar estoque existente",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('estoqueId');",
+                  "pm.collectionVariables.unset('saldoEstoqueAtual');",
+                  "pm.collectionVariables.unset('estoqueContextoUnidadeId');",
+                  "pm.collectionVariables.unset('estoqueContextoProdutoId');",
+                  "pm.collectionVariables.unset('estoqueConsultaUnidadeId');",
+                  "pm.collectionVariables.unset('estoqueConsultaProdutoId');",
+                  "pm.collectionVariables.set('estoqueBuscaConcluida', 'false');",
+                  "pm.collectionVariables.set('paginaEstoqueConsulta', '1');",
+                  "if (!pm.collectionVariables.get('unidadeId') || !pm.collectionVariables.get('produtoId')) throw new Error('Crie ou selecione unidade e produto antes de localizar o estoque.');",
+                  "pm.collectionVariables.set('estoqueConsultaUnidadeId', String(pm.collectionVariables.get('unidadeId')));",
+                  "pm.collectionVariables.set('estoqueConsultaProdutoId', String(pm.collectionVariables.get('produtoId')));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const unidadeId = pm.collectionVariables.get('estoqueConsultaUnidadeId');",
+                  "const produtoId = pm.collectionVariables.get('estoqueConsultaProdutoId');",
+                  "function analisarPagina(resposta, pagina) {",
+                  "  if (resposta.code !== 200) throw new Error(`Falha ao consultar a página ${pagina} de estoques: HTTP ${resposta.code}.`);",
+                  "  const estoques = resposta.json();",
+                  "  if (!Array.isArray(estoques)) throw new Error('A listagem de estoques não retornou uma lista válida.');",
+                  "  if (!unidadeId || !produtoId || unidadeId !== String(pm.collectionVariables.get('unidadeId')) || produtoId !== String(pm.collectionVariables.get('produtoId'))) throw new Error('A unidade ou o produto mudou durante a busca; consulte novamente.');",
+                  "  const existente = estoques.find((estoque) => String(estoque.id_unidade) === unidadeId && String(estoque.id_produto) === produtoId);",
+                  "  if (existente && (existente.id_estoque == null || existente.quantidade_atual == null)) throw new Error('O registro de estoque encontrado não contém ID ou saldo.');",
+                  "  if (existente || estoques.length < 100) {",
+                  "    pm.collectionVariables.set('estoqueContextoUnidadeId', unidadeId);",
+                  "    pm.collectionVariables.set('estoqueContextoProdutoId', produtoId);",
+                  "    if (existente) {",
+                  "      pm.collectionVariables.set('estoqueId', String(existente.id_estoque));",
+                  "      pm.collectionVariables.set('saldoEstoqueAtual', String(existente.quantidade_atual));",
+                  "    } else {",
+                  "      pm.collectionVariables.unset('estoqueEntradaPreparacaoRegistradaId');",
+                  "    }",
+                  "    pm.collectionVariables.set('estoqueBuscaConcluida', 'true');",
+                  "    return;",
+                  "  }",
+                  "  if (pagina >= 100000) throw new Error('Limite de páginas atingido antes de concluir a busca de estoque.');",
+                  "  const baseUrl = pm.variables.get('baseUrl');",
+                  "  const token = pm.variables.get('token');",
+                  "  if (!baseUrl || !token) throw new Error('Defina baseUrl e token antes de continuar a busca de estoque.');",
+                  "  const proxima = pagina + 1;",
+                  "  pm.collectionVariables.set('paginaEstoqueConsulta', String(proxima));",
+                  "  pm.sendRequest({ url: `${baseUrl.replace(/\\/+$/, '')}/api/estoque?pagina=${proxima}&limite=100`, method: 'GET', header: { Authorization: `Bearer ${token}` } }, (erro, respostaPagina) => {",
+                  "    if (erro) throw new Error(`Falha ao consultar a página ${proxima} de estoques: ${erro.message || erro}`);",
+                  "    analisarPagina(respostaPagina, proxima);",
+                  "  });",
+                  "}",
+                  "analisarPagina(pm.response, 1);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/unidades"
+            "url": "{{baseUrl}}/api/estoque?pagina=1&limite=100"
           }
         },
         {
-          "name": "Consultar unidade",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/unidades/1"
-          }
-        },
-        {
-          "name": "Cadastrar unidade",
+          "name": "Criar estoque se não existir",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('unidadeId') || !pm.collectionVariables.get('produtoId')) throw new Error('Crie ou selecione unidade e produto antes do estoque.');",
+                  "if (pm.collectionVariables.get('estoqueBuscaConcluida') !== 'true') throw new Error('Execute Localizar estoque existente antes de criar.');",
+                  "if (pm.collectionVariables.get('estoqueContextoUnidadeId') !== String(pm.collectionVariables.get('unidadeId')) || pm.collectionVariables.get('estoqueContextoProdutoId') !== String(pm.collectionVariables.get('produtoId'))) throw new Error('A busca de estoque não corresponde à unidade e ao produto atuais; localize novamente.');",
+                  "if (pm.collectionVariables.get('estoqueId')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const estoque = pm.response.json();",
+                  "if (pm.response.code !== 201 || estoque?.id_estoque == null || String(estoque.id_unidade) !== String(pm.collectionVariables.get('unidadeId')) || String(estoque.id_produto) !== String(pm.collectionVariables.get('produtoId')) || estoque.quantidade_atual == null) throw new Error('Resposta de criação de estoque incompleta ou incompatível com a unidade/produto.');",
+                  "pm.collectionVariables.set('estoqueId', String(estoque.id_estoque));",
+                  "if (estoque.quantidade_atual != null) pm.collectionVariables.set('saldoEstoqueAtual', String(estoque.quantidade_atual));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -401,40 +939,29 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Matriz\",\n  \"ativo\": true\n}",
+              "raw": "{\n  \"id_unidade\": \"{{unidadeId}}\",\n  \"id_produto\": \"{{produtoId}}\",\n  \"quantidade_minima\": {{quantidadeMinimaEstoque}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "url": "{{baseUrl}}/api/unidades"
+            "url": "{{baseUrl}}/api/estoque"
           }
         },
         {
-          "name": "Substituir unidade",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
+          "name": "Definir quantidade mínima",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('estoqueId') || pm.collectionVariables.get('estoqueBuscaConcluida') !== 'true' || pm.collectionVariables.get('estoqueContextoUnidadeId') !== String(pm.collectionVariables.get('unidadeId')) || pm.collectionVariables.get('estoqueContextoProdutoId') !== String(pm.collectionVariables.get('produtoId'))) throw new Error('Localize ou crie o estoque correspondente à unidade e ao produto atuais antes de definir a quantidade mínima.');"
+                ]
               }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ativo\": true,\n  \"cep\": null,\n  \"cidade\": \"Recife\",\n  \"cnpj\": null,\n  \"estado\": \"PE\",\n  \"logradouro\": null,\n  \"nome\": \"Matriz\",\n  \"numero\": null,\n  \"telefone\": null\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/api/unidades/1"
-          }
-        },
-        {
-          "name": "Desativar unidade",
+            }
+          ],
           "request": {
             "method": "PATCH",
             "header": [
@@ -445,21 +972,105 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"ativo\": false\n}",
+              "raw": "{\n  \"quantidade_minima\": {{quantidadeMinimaEstoque}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "url": "{{baseUrl}}/api/unidades/1"
+            "url": "{{baseUrl}}/api/estoque/{{estoqueId}}"
+          }
+        },
+        {
+          "name": "Registrar entrada de preparação",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const estoqueId = pm.collectionVariables.get('estoqueId');",
+                  "if (!estoqueId || pm.collectionVariables.get('estoqueBuscaConcluida') !== 'true' || pm.collectionVariables.get('estoqueContextoUnidadeId') !== String(pm.collectionVariables.get('unidadeId')) || pm.collectionVariables.get('estoqueContextoProdutoId') !== String(pm.collectionVariables.get('produtoId'))) throw new Error('Localize ou crie o estoque correspondente à unidade e ao produto atuais antes da entrada.');",
+                  "if (pm.collectionVariables.get('estoqueEntradaPreparacaoRegistradaId') === String(estoqueId)) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const resultado = pm.response.json();",
+                  "const estoqueId = pm.collectionVariables.get('estoqueId');",
+                  "if (pm.response.code !== 201 || String(resultado?.estoque?.id_estoque) !== String(estoqueId) || resultado?.estoque?.quantidade_atual == null || resultado?.movimentacao?.id_movimentacao == null) throw new Error('Resposta sem movimento confirmado e saldo atualizado do estoque correto.');",
+                  "pm.collectionVariables.set('saldoEstoqueAtual', String(resultado.estoque.quantidade_atual));",
+                  "pm.collectionVariables.set('estoqueEntradaPreparacaoRegistradaId', String(estoqueId));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_movimentacao\": \"ENTRADA\",\n  \"quantidade\": {{quantidadeEstoqueInicial}},\n  \"motivo\": \"Carga inicial para pedidos de teste\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/estoque/{{estoqueId}}/movimentacoes"
+          }
+        },
+        {
+          "name": "Consultar estoque preparado",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('estoqueId') || pm.collectionVariables.get('estoqueBuscaConcluida') !== 'true' || pm.collectionVariables.get('estoqueContextoUnidadeId') !== String(pm.collectionVariables.get('unidadeId')) || pm.collectionVariables.get('estoqueContextoProdutoId') !== String(pm.collectionVariables.get('produtoId'))) throw new Error('Localize o estoque correspondente à unidade e ao produto atuais.');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/estoque/{{estoqueId}}"
+          }
+        },
+        {
+          "name": "Listar movimentações do estoque",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('estoqueId') || pm.collectionVariables.get('estoqueBuscaConcluida') !== 'true' || pm.collectionVariables.get('estoqueContextoUnidadeId') !== String(pm.collectionVariables.get('unidadeId')) || pm.collectionVariables.get('estoqueContextoProdutoId') !== String(pm.collectionVariables.get('produtoId'))) throw new Error('Localize o estoque correspondente à unidade e ao produto atuais.');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/estoque/{{estoqueId}}/movimentacoes?pagina=1&limite=50"
           }
         }
       ]
     },
     {
       "name": "Pedidos",
-      "description": "Use IDs existentes. Pedidos começam PENDENTE; confirmar pode baixar estoque. Para total positivo, CONFIRMADO e EM_PREPARACAO exigem pagamento APROVADO pelo valor exato; total zero dispensa pagamento.",
+      "description": "Antes desta pasta, prepare o cliente (e registre consentimento se desejar acumular pontos), o produto, a unidade e o estoque com saldo suficiente. A sequência de pedido, pagamento simulado, confirmação e avanço de status está ordenada aqui. Pagamento APROVADO não implica acúmulo: consulte o resultado de fidelidade retornado separadamente; pode não haver pontos por falta de consentimento, taxa ou valor suficiente. Sem integração com gateway.",
       "item": [
         {
           "name": "Listar pedidos",
@@ -480,7 +1091,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"id_cliente\": \"1\",\n  \"id_unidade\": \"1\",\n  \"canal_pedido\": \"WEB\",\n  \"itens\": [\n    {\n      \"id_produto\": \"1\",\n      \"quantidade\": 1,\n      \"preco_unitario\": 12.5\n    }\n  ]\n}",
+              "raw": "{\n  \"id_cliente\": \"{{clienteId}}\",\n  \"id_unidade\": \"{{unidadeId}}\",\n  \"canal_pedido\": \"WEB\",\n  \"itens\": [\n    {\n      \"id_produto\": \"{{produtoId}}\",\n      \"quantidade\": {{quantidadePedido}},\n      \"preco_unitario\": {{precoProduto}}\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -488,17 +1099,135 @@
               }
             },
             "url": "{{baseUrl}}/api/pedidos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "for (const key of ['pedidoId', 'valorPedido', 'pagamentoId', 'pedidoStatus', 'pagamentoAprovado', 'resultadoAcumuloFidelidade', 'pontosAcumulados', 'pedidoCancelamentoId', 'valorPedidoCancelamento', 'pagamentoCancelamentoId', 'pedidoCancelamentoStatus', 'pagamentoCancelamentoAprovado', 'resultadoAcumuloCancelamento']) pm.collectionVariables.unset(key);",
+                  "for (const key of ['clienteId', 'unidadeId', 'produtoId', 'precoProduto']) if (!pm.collectionVariables.get(key)) throw new Error(`Defina ${key} antes de criar o pedido.`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 201 || pedido?.id_pedido == null || pedido?.valor_total == null || pedido?.status !== 'PENDENTE') throw new Error('Resposta sem id_pedido, valor_total ou status PENDENTE.');",
+                  "const total = /^(\\d+)(?:\\.(\\d{1,2}))?$/.exec(String(pedido.valor_total));",
+                  "if (!total) throw new Error('valor_total não é um decimal válido de até duas casas.');",
+                  "pm.collectionVariables.set('pedidoId', String(pedido.id_pedido));",
+                  "pm.collectionVariables.set('valorPedido', `${total[1]}.${(total[2] || '').padEnd(2, '0')}`);",
+                  "pm.collectionVariables.set('pedidoStatus', pedido.status);",
+                  "pm.collectionVariables.set('pagamentoAprovado', 'false');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar pagamento simulado integral",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoId') || !pm.collectionVariables.get('valorPedido') || pm.collectionVariables.get('pedidoStatus') !== 'PENDENTE') throw new Error('Execute Criar pedido pendente antes do pagamento.');",
+                  "pm.collectionVariables.unset('resultadoAcumuloFidelidade');",
+                  "pm.collectionVariables.unset('pontosAcumulados');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pagamento = pm.response.json();",
+                  "if (pm.response.code !== 201 || pagamento?.id_pagamento == null) throw new Error('Resposta sem id_pagamento.');",
+                  "if (pagamento.status_pagamento !== 'APROVADO') throw new Error('O pagamento simulado não retornou status APROVADO.');",
+                  "pm.collectionVariables.set('pagamentoId', String(pagamento.id_pagamento));",
+                  "pm.collectionVariables.set('pagamentoAprovado', 'true');",
+                  "if (pagamento.fidelidade != null) {",
+                  "  const fidelidade = pagamento.fidelidade;",
+                  "  const statusFidelidade = typeof fidelidade.status === 'string' ? fidelidade.status : '';",
+                  "  pm.collectionVariables.set('resultadoAcumuloFidelidade', statusFidelidade);",
+                  "  pm.collectionVariables.set('pontosAcumulados', String(fidelidade.pontos ?? 0));",
+                  "  pm.test('Resultado do acúmulo de fidelidade reconhecido', function () {",
+                  "    pm.expect(['ACUMULADO', 'SEM_CLIENTE', 'SEM_CONSENTIMENTO', 'TAXA_NAO_CONFIGURADA', 'SEM_PONTOS']).to.include(statusFidelidade);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_pedido\": \"{{pedidoId}}\",\n  \"valor_pago\": {{valorPedido}},\n  \"forma_pagamento\": \"PIX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pagamentos"
           }
         },
         {
           "name": "Consultar pedido",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoId')) throw new Error('Crie o pedido antes de consultá-lo.');"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/pedidos/1"
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}"
           }
         },
         {
           "name": "Confirmar pedido",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoId') || pm.collectionVariables.get('pedidoStatus') !== 'PENDENTE' || pm.collectionVariables.get('pagamentoAprovado') !== 'true') throw new Error('Crie o pedido pendente e registre o pagamento simulado antes de confirmar.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 200 || pedido?.status !== 'CONFIRMADO') throw new Error('A confirmação do pedido não foi validada.');",
+                  "pm.collectionVariables.set('pedidoStatus', pedido.status);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "PATCH",
             "header": [
@@ -516,11 +1245,33 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/pedidos/1/status"
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}/status"
           }
         },
         {
           "name": "Iniciar preparação",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoId') || pm.collectionVariables.get('pedidoStatus') !== 'CONFIRMADO') throw new Error('O pedido precisa existir e estar CONFIRMADO.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 200 || pedido?.status !== 'EM_PREPARACAO') throw new Error('O pedido não avançou para EM_PREPARACAO.');",
+                  "pm.collectionVariables.set('pedidoStatus', pedido.status);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "PATCH",
             "header": [
@@ -538,11 +1289,33 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/pedidos/1/status"
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}/status"
           }
         },
         {
-          "name": "Cancelar pedido por status",
+          "name": "Marcar pedido pronto",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoId') || pm.collectionVariables.get('pedidoStatus') !== 'EM_PREPARACAO') throw new Error('O pedido precisa existir e estar EM_PREPARACAO.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 200 || pedido?.status !== 'PRONTO') throw new Error('O pedido não avançou para PRONTO.');",
+                  "pm.collectionVariables.set('pedidoStatus', pedido.status);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "PATCH",
             "header": [
@@ -553,28 +1326,109 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"CANCELADO\"\n}",
+              "raw": "{\n  \"status\": \"PRONTO\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "url": "{{baseUrl}}/api/pedidos/1/status"
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}/status"
           }
         },
         {
-          "name": "Cancelar pedido (DELETE)",
+          "name": "Despachar pedido",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoId') || pm.collectionVariables.get('pedidoStatus') !== 'PRONTO') throw new Error('O pedido precisa existir e estar PRONTO.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 200 || pedido?.status !== 'SAIU_PARA_ENTREGA') throw new Error('O pedido não avançou para SAÍDA PARA ENTREGA.');",
+                  "pm.collectionVariables.set('pedidoStatus', pedido.status);"
+                ]
+              }
+            }
+          ],
           "request": {
-            "method": "DELETE",
-            "url": "{{baseUrl}}/api/pedidos/1"
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SAIU_PARA_ENTREGA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}/status"
+          }
+        },
+        {
+          "name": "Marcar pedido entregue",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoId') || pm.collectionVariables.get('pedidoStatus') !== 'SAIU_PARA_ENTREGA') throw new Error('O pedido precisa existir e estar SAIU_PARA_ENTREGA.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 200 || pedido?.status !== 'ENTREGUE') throw new Error('O pedido não avançou para ENTREGUE.');",
+                  "pm.collectionVariables.set('pedidoStatus', pedido.status);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ENTREGUE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}/status"
           }
         }
       ]
     },
     {
       "name": "Pagamentos",
-      "description": "Pagamento simulado integral. Para pedidos positivos, valor_pago precisa corresponder exatamente ao total efetivo.",
+      "description": "Consultas de pagamentos simulados. O registro do fluxo feliz fica na pasta Pedidos; o estorno do fluxo alternativo fica em Cancelamento e estorno. Não há integração com gateway.",
       "item": [
         {
           "name": "Listar pagamentos",
@@ -584,132 +1438,21 @@
           }
         },
         {
-          "name": "Registrar pagamento",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_pedido\": \"1\",\n  \"valor_pago\": 12.5,\n  \"forma_pagamento\": \"PIX\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/api/pagamentos"
-          }
-        },
-        {
           "name": "Consultar pagamento",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pagamentoId')) throw new Error('Registre o pagamento antes de consultá-lo.');"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/pagamentos/1"
-          }
-        },
-        {
-          "name": "Estornar pagamento",
-          "request": {
-            "method": "PATCH",
-            "url": "{{baseUrl}}/api/pagamentos/1/estorno"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Estoque",
-      "description": "Alterações exigem ADMINISTRADOR ou GERENTE; usuários ficam limitados à unidade conforme as permissões da API.",
-      "item": [
-        {
-          "name": "Listar estoques",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/estoque?pagina=1&limite=50"
-          }
-        },
-        {
-          "name": "Criar estoque",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_unidade\": \"1\",\n  \"id_produto\": \"1\",\n  \"quantidade_minima\": 5\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/api/estoque"
-          }
-        },
-        {
-          "name": "Consultar estoque",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/estoque/1"
-          }
-        },
-        {
-          "name": "Ajustar estoque",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"quantidade_atual\": 10,\n  \"motivo\": \"Contagem\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/api/estoque/1"
-          }
-        },
-        {
-          "name": "Listar movimentações",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/estoque/1/movimentacoes?pagina=1&limite=50"
-          }
-        },
-        {
-          "name": "Registrar movimentação",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"tipo_movimentacao\": \"ENTRADA\",\n  \"quantidade\": 5,\n  \"motivo\": \"Reposição\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/api/estoque/1/movimentacoes"
+            "url": "{{baseUrl}}/api/pagamentos/{{pagamentoId}}"
           }
         }
       ]
@@ -737,7 +1480,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome_promocao\": \"Promoção Exemplo\",\n  \"descricao\": null,\n  \"tipo_desconto\": \"PERCENTUAL\",\n  \"valor_desconto\": 10,\n  \"data_inicio\": \"2026-01-01T00:00:00Z\",\n  \"data_fim\": \"2099-01-01T00:00:00Z\",\n  \"ativa\": true\n}",
+              "raw": "{\n  \"nome_promocao\": \"Promoção Exemplo\",\n  \"descricao\": null,\n  \"tipo_desconto\": \"PERCENTUAL\",\n  \"valor_desconto\": {{percentualDesconto}},\n  \"data_inicio\": \"{{dataInicioPromocao}}\",\n  \"data_fim\": \"{{dataFimPromocao}}\",\n  \"ativa\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -745,13 +1488,35 @@
               }
             },
             "url": "{{baseUrl}}/api/promocoes"
-          }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('promocaoId');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const promocao = pm.response.json();",
+                  "if (pm.response.code !== 201 || promocao?.id_promocao == null) throw new Error('Resposta sem id_promocao.');",
+                  "pm.collectionVariables.set('promocaoId', String(promocao.id_promocao));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Consultar promoção",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/promocoes/1"
+            "url": "{{baseUrl}}/api/promocoes/{{promocaoId}}"
           }
         },
         {
@@ -766,35 +1531,21 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome_promocao\": \"Promoção Exemplo\",\n  \"descricao\": null,\n  \"tipo_desconto\": \"PERCENTUAL\",\n  \"valor_desconto\": 10,\n  \"data_inicio\": \"2026-01-01T00:00:00Z\",\n  \"data_fim\": \"2099-01-01T00:00:00Z\",\n  \"ativa\": true\n}",
+              "raw": "{\n  \"nome_promocao\": \"Promoção Exemplo\",\n  \"descricao\": null,\n  \"tipo_desconto\": \"PERCENTUAL\",\n  \"valor_desconto\": {{percentualDesconto}},\n  \"data_inicio\": \"{{dataInicioPromocao}}\",\n  \"data_fim\": \"{{dataFimPromocao}}\",\n  \"ativa\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "url": "{{baseUrl}}/api/promocoes/1"
-          }
-        },
-        {
-          "name": "Desativar promoção",
-          "request": {
-            "method": "DELETE",
-            "url": "{{baseUrl}}/api/promocoes/1"
-          }
-        },
-        {
-          "name": "Consultar preço promocional",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/promocoes/preco/1"
+            "url": "{{baseUrl}}/api/promocoes/{{promocaoId}}"
           }
         },
         {
           "name": "Listar produtos associados",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/promocoes/1/produtos?pagina=1&limite=50"
+            "url": "{{baseUrl}}/api/promocoes/{{promocaoId}}/produtos?pagina=1&limite=50"
           }
         },
         {
@@ -809,14 +1560,45 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"id_produto\": \"1\"\n}",
+              "raw": "{\n  \"id_produto\": \"{{produtoId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "url": "{{baseUrl}}/api/promocoes/1/produtos"
+            "url": "{{baseUrl}}/api/promocoes/{{promocaoId}}/produtos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('associacaoId');",
+                  "if (!pm.collectionVariables.get('promocaoId') || !pm.collectionVariables.get('produtoId')) throw new Error('Crie ou selecione promoção e produto antes da associação.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('promocaoId')) throw new Error('Crie ou selecione uma promoção antes de associar produto.');",
+                  "const associacao = pm.response.json();",
+                  "if (pm.response.code !== 201 || associacao?.id_promocao_produto == null) throw new Error('Resposta sem id_promocao_produto.');",
+                  "pm.collectionVariables.set('associacaoId', String(associacao.id_promocao_produto));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar preço promocional",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/promocoes/preco/{{produtoId}}"
           }
         },
         {
@@ -838,30 +1620,909 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/promocoes/1/produtos/1"
+            "url": "{{baseUrl}}/api/promocoes/{{promocaoId}}/produtos/{{associacaoId}}"
+          }
+        },
+        {
+          "name": "Desativar promoção",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/promocoes/{{promocaoId}}"
           }
         }
       ]
     },
     {
       "name": "Fidelidade",
+      "description": "Pagamento APROVADO confirma somente o pagamento. Quando a resposta de pagamento incluir fidelidade, resultadoAcumuloFidelidade e pontosAcumulados registram o status e a quantidade retornados. ACUMULADO indica crédito efetivo; SEM_CLIENTE, SEM_CONSENTIMENTO, TAXA_NAO_CONFIGURADA e SEM_PONTOS são resultados válidos sem crédito, não falhas de pagamento. Se o campo não vier na resposta, não se presume acúmulo. Para acumular, registre o consentimento em Clientes antes do pagamento e configure a taxa na API. Um resgate sem confirmação permanece pendente: execute-o novamente com o cliente e a quantidade originais; a chave será reutilizada. Uma nova chave só é gerada após a confirmação. Para repetir intencionalmente um resgate confirmado, defina repetirResgate=true. Após uma repetição, consulte o saldo novamente.",
       "item": [
         {
           "name": "Consultar saldo e consentimento",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('pontosSaldo');",
+                  "pm.collectionVariables.unset('consentimentoFidelidade');",
+                  "pm.collectionVariables.unset('fidelidadeClienteId');",
+                  "if (!pm.collectionVariables.get('clienteId')) throw new Error('Crie ou selecione um cliente antes de consultar fidelidade.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const fidelidade = pm.response.json();",
+                  "const saldo = Number(fidelidade?.pontos_saldo);",
+                  "if (pm.response.code !== 200 || fidelidade?.pontos_saldo == null || !Number.isSafeInteger(saldo) || saldo < 0 || typeof fidelidade?.consentimento !== 'boolean') throw new Error('Resposta de fidelidade inválida para o cliente consultado.');",
+                  "pm.collectionVariables.set('pontosSaldo', String(saldo));",
+                  "pm.collectionVariables.set('consentimentoFidelidade', String(fidelidade.consentimento));",
+                  "pm.collectionVariables.set('fidelidadeClienteId', String(pm.collectionVariables.get('clienteId')));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/fidelidade/1"
+            "url": "{{baseUrl}}/api/fidelidade/{{clienteId}}"
           }
         },
         {
           "name": "Listar movimentações",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/fidelidade/1/movimentacoes?pagina=1&limite=50"
+            "url": "{{baseUrl}}/api/fidelidade/{{clienteId}}/movimentacoes?pagina=1&limite=50"
           }
         },
         {
-          "name": "Alterar consentimento",
+          "name": "Resgatar pontos",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const clienteId = pm.variables.get('clienteId');",
+                  "if (!clienteId) throw new Error('Crie ou selecione um cliente antes do resgate.');",
+                  "const estadoResgate = pm.collectionVariables.get('resgatePendente');",
+                  "const resgatePendente = estadoResgate === 'true' || (estadoResgate !== 'false' && ['resgateOriginalChave', 'resgateOriginalClienteId', 'resgateOriginalPontos'].some((key) => pm.collectionVariables.get(key)));",
+                  "const repetir = resgatePendente || pm.collectionVariables.get('repetirResgate') === 'true';",
+                  "const pontos = Number(pm.variables.get('pontosResgate'));",
+                  "if (!Number.isSafeInteger(pontos) || pontos < 1) throw new Error('Quantidade de pontos não é válida para o resgate.');",
+                  "if (repetir) {",
+                  "  const chave = pm.collectionVariables.get('resgateOriginalChave');",
+                  "  if (!chave || String(clienteId) !== pm.collectionVariables.get('resgateOriginalClienteId') || String(pontos) !== pm.collectionVariables.get('resgateOriginalPontos')) throw new Error('A repetição exige a chave, o cliente e a quantidade do resgate original.');",
+                  "}",
+                  "if (!repetir) {",
+                  "  if (pm.collectionVariables.get('fidelidadeClienteId') !== String(clienteId)) throw new Error('Consulte saldo e consentimento para o cliente atual antes do resgate.');",
+                  "  if (pm.collectionVariables.get('consentimentoFidelidade') !== 'true') throw new Error('Consulte saldo/consentimento e confirme consentimento ativo antes do resgate.');",
+                  "  const saldoAtual = pm.collectionVariables.get('pontosSaldo');",
+                  "  const saldo = Number(saldoAtual);",
+                  "  if (saldoAtual == null || saldoAtual === '' || !Number.isSafeInteger(saldo) || saldo < 0) throw new Error('Saldo não é válido para o resgate; consulte-o novamente.');",
+                  "  if (saldo < pontos) throw new Error('Saldo de pontos insuficiente para este resgate.');",
+                  "  pm.collectionVariables.set('chaveResgate', pm.variables.replaceIn('{{$guid}}'));",
+                  "  pm.collectionVariables.set('resgateOriginalChave', pm.collectionVariables.get('chaveResgate'));",
+                  "  pm.collectionVariables.set('resgateOriginalClienteId', String(clienteId));",
+                  "  pm.collectionVariables.set('resgateOriginalPontos', String(pontos));",
+                  "}",
+                  "pm.collectionVariables.set('resgatePendente', 'true');",
+                  "pm.collectionVariables.set('repetirResgate', 'true');",
+                  "pm.variables.set('clienteId', String(clienteId));",
+                  "pm.variables.set('pontosResgate', String(pontos));",
+                  "pm.variables.set('chaveResgate', pm.collectionVariables.get('resgateOriginalChave'));",
+                  "pm.variables.set('resgateRepeticaoEmCurso', String(repetir));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const resultado = pm.response.json();",
+                  "const saldo = Number(resultado?.fidelidade?.pontos_saldo);",
+                  "if (pm.response.code !== 201 || resultado?.fidelidade?.pontos_saldo == null || !Number.isSafeInteger(saldo) || saldo < 0 || String(resultado?.fidelidade?.id_cliente) !== pm.collectionVariables.get('resgateOriginalClienteId') || String(resultado?.movimentacao?.pontos) !== pm.collectionVariables.get('resgateOriginalPontos') || resultado?.movimentacao?.tipo_movimentacao !== 'RESGATE') throw new Error('Resposta de resgate não confirma a operação original.');",
+                  "if (pm.variables.get('resgateRepeticaoEmCurso') === 'true') pm.collectionVariables.unset('pontosSaldo');",
+                  "else pm.collectionVariables.set('pontosSaldo', String(saldo));",
+                  "pm.collectionVariables.set('resgatePendente', 'false');",
+                  "pm.collectionVariables.set('repetirResgate', 'false');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveResgate}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pontos\": {{pontosResgate}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/fidelidade/{{clienteId}}/resgates"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cancelamento e estorno — fluxo alternativo",
+      "description": "Use pedidos próprios desta pasta e não os avance para EM_PREPARACAO. Para pedido confirmado com pagamento aprovado, tente cancelar, estorne e então cancele. Pagamento APROVADO não implica acúmulo de fidelidade; se a resposta trouxer o resultado, ele é registrado separadamente em resultadoAcumuloCancelamento. O DELETE é uma alternativa separada para pedido pendente sem pagamento.",
+      "item": [
+        {
+          "name": "Criar pedido para cancelamento com estorno",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_cliente\": \"{{clienteId}}\",\n  \"id_unidade\": \"{{unidadeId}}\",\n  \"canal_pedido\": \"WEB\",\n  \"itens\": [\n    {\n      \"id_produto\": \"{{produtoId}}\",\n      \"quantidade\": {{quantidadePedido}},\n      \"preco_unitario\": {{precoProduto}}\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "for (const key of ['pedidoCancelamentoId', 'valorPedidoCancelamento', 'pagamentoCancelamentoId', 'pedidoCancelamentoStatus', 'pagamentoCancelamentoAprovado', 'resultadoAcumuloCancelamento', 'pedidoId', 'valorPedido', 'pagamentoId', 'pedidoStatus', 'pagamentoAprovado', 'resultadoAcumuloFidelidade', 'pontosAcumulados']) pm.collectionVariables.unset(key);",
+                  "for (const key of ['clienteId', 'unidadeId', 'produtoId', 'precoProduto']) if (!pm.collectionVariables.get(key)) throw new Error(`Defina ${key} antes de criar o pedido para cancelamento.`);",
+                  "pm.collectionVariables.set('pagamentoCancelamentoAprovado', 'false');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 201 || pedido?.id_pedido == null || pedido?.valor_total == null || pedido?.status !== 'PENDENTE') throw new Error('Resposta sem ID, total ou status PENDENTE do pedido de cancelamento.');",
+                  "const total = /^(\\d+)(?:\\.(\\d{1,2}))?$/.exec(String(pedido.valor_total));",
+                  "if (!total) throw new Error('valor_total inválido.');",
+                  "pm.collectionVariables.set('pedidoCancelamentoId', String(pedido.id_pedido));",
+                  "pm.collectionVariables.set('valorPedidoCancelamento', `${total[1]}.${(total[2] || '').padEnd(2, '0')}`);",
+                  "pm.collectionVariables.set('pedidoCancelamentoStatus', pedido.status);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar pagamento simulado para cancelamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_pedido\": \"{{pedidoCancelamentoId}}\",\n  \"valor_pago\": {{valorPedidoCancelamento}},\n  \"forma_pagamento\": \"PIX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoCancelamentoId') || !pm.collectionVariables.get('valorPedidoCancelamento') || pm.collectionVariables.get('pedidoCancelamentoStatus') !== 'PENDENTE') throw new Error('Crie o pedido pendente para cancelamento antes de pagar.');",
+                  "pm.collectionVariables.unset('resultadoAcumuloCancelamento');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pagamento = pm.response.json();",
+                  "if (pm.response.code !== 201 || pagamento?.id_pagamento == null || pagamento.status_pagamento !== 'APROVADO') throw new Error('Pagamento simulado não aprovado ou sem ID.');",
+                  "pm.collectionVariables.set('pagamentoCancelamentoId', String(pagamento.id_pagamento));",
+                  "pm.collectionVariables.set('pagamentoCancelamentoAprovado', 'true');",
+                  "if (pagamento.fidelidade != null) {",
+                  "  const statusFidelidade = typeof pagamento.fidelidade.status === 'string' ? pagamento.fidelidade.status : '';",
+                  "  pm.collectionVariables.set('resultadoAcumuloCancelamento', statusFidelidade);",
+                  "  pm.test('Resultado de fidelidade do pagamento de cancelamento reconhecido', function () {",
+                  "    pm.expect(['ACUMULADO', 'SEM_CLIENTE', 'SEM_CONSENTIMENTO', 'TAXA_NAO_CONFIGURADA', 'SEM_PONTOS']).to.include(statusFidelidade);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmar pedido antes do cancelamento",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoCancelamentoId') || pm.collectionVariables.get('pagamentoCancelamentoAprovado') !== 'true') throw new Error('Crie o pedido e registre o pagamento simulado antes de confirmar.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 200 || pedido?.status !== 'CONFIRMADO') throw new Error('O pedido de cancelamento não foi confirmado.');",
+                  "pm.collectionVariables.set('pedidoCancelamentoStatus', pedido.status);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoCancelamentoId}}/status"
+          }
+        },
+        {
+          "name": "Tentar cancelar antes do estorno (negativo)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoCancelamentoId') || pm.collectionVariables.get('pedidoCancelamentoStatus') !== 'CONFIRMADO' || pm.collectionVariables.get('pagamentoCancelamentoAprovado') !== 'true') throw new Error('Este cenário exige pedido identificado, confirmado e pagamento aprovado.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cancelamento bloqueado por pagamento aprovado', function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json().erro.codigo).to.eql('PAGAMENTO_APROVADO');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CANCELADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoCancelamentoId}}/status"
+          }
+        },
+        {
+          "name": "Estornar pagamento antes do cancelamento",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoCancelamentoId') || pm.collectionVariables.get('pedidoCancelamentoStatus') !== 'CONFIRMADO' || !pm.collectionVariables.get('pagamentoCancelamentoId') || pm.collectionVariables.get('pagamentoCancelamentoAprovado') !== 'true') throw new Error('Estorne somente o pagamento aprovado do pedido confirmado do fluxo atual.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pagamento = pm.response.json();",
+                  "if (pm.response.code !== 200 || pagamento?.status_pagamento !== 'ESTORNADO') throw new Error('O pagamento não retornou como estornado.');",
+                  "pm.collectionVariables.set('pagamentoCancelamentoAprovado', 'false');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/pagamentos/{{pagamentoCancelamentoId}}/estorno"
+          }
+        },
+        {
+          "name": "Cancelar pedido após estorno",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoCancelamentoId') || pm.collectionVariables.get('pedidoCancelamentoStatus') !== 'CONFIRMADO' || pm.collectionVariables.get('pagamentoCancelamentoAprovado') !== 'false') throw new Error('Confirme o pedido atual e estorne o pagamento antes de cancelar.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 200 || pedido?.status !== 'CANCELADO') throw new Error('O pedido de cancelamento não foi cancelado.');",
+                  "pm.collectionVariables.set('pedidoCancelamentoStatus', pedido.status);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CANCELADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoCancelamentoId}}/status"
+          }
+        },
+        {
+          "name": "Criar pedido pendente para cancelamento por DELETE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_cliente\": \"{{clienteId}}\",\n  \"id_unidade\": \"{{unidadeId}}\",\n  \"canal_pedido\": \"WEB\",\n  \"itens\": [\n    {\n      \"id_produto\": \"{{produtoId}}\",\n      \"quantidade\": {{quantidadePedido}},\n      \"preco_unitario\": {{precoProduto}}\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('pedidoDeleteId');",
+                  "for (const key of ['clienteId', 'unidadeId', 'produtoId', 'precoProduto']) if (!pm.collectionVariables.get(key)) throw new Error(`Defina ${key} antes de criar o pedido para DELETE.`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 201 || pedido?.id_pedido == null) throw new Error('Resposta sem id_pedido.');",
+                  "pm.collectionVariables.set('pedidoDeleteId', String(pedido.id_pedido));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancelar pedido pendente sem pagamento (DELETE)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('pedidoDeleteId')) throw new Error('Crie o pedido pendente antes do DELETE.');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoDeleteId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cenários negativos",
+      "description": "Requisições desta pasta devem falhar pelos códigos indicados. Prepare antes os IDs necessários; cenários com cliente/estoque alteram dados de teste.",
+      "item": [
+        {
+          "name": "Login com senha inválida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Credenciais inválidas retornam 401', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "  pm.expect(pm.response.json().erro.codigo).to.eql('CREDENCIAIS_INVALIDAS');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailLogin}}\",\n  \"senha\": \"{{senhaInvalida}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Acessar pedidos sem Bearer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rota protegida exige autenticação', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "  pm.expect(pm.response.json().erro.codigo).to.eql('NAO_AUTENTICADO');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/api/pedidos"
+          }
+        },
+        {
+          "name": "Criar pedido para erros de pagamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_cliente\": \"{{clienteId}}\",\n  \"id_unidade\": \"{{unidadeId}}\",\n  \"canal_pedido\": \"WEB\",\n  \"itens\": [\n    {\n      \"id_produto\": \"{{produtoId}}\",\n      \"quantidade\": {{quantidadePedido}},\n      \"preco_unitario\": {{precoProduto}}\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "for (const key of ['pedidoNegativoId', 'valorPedidoNegativo']) pm.collectionVariables.unset(key);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const pedido = pm.response.json();",
+                  "if (pm.response.code !== 201 || pedido?.id_pedido == null || pedido?.valor_total == null) throw new Error('Resposta sem ID ou total.');",
+                  "const total = /^(\\d+)(?:\\.(\\d{1,2}))?$/.exec(String(pedido.valor_total));",
+                  "if (!total) throw new Error('valor_total inválido.');",
+                  "pm.collectionVariables.set('pedidoNegativoId', String(pedido.id_pedido));",
+                  "pm.collectionVariables.set('valorPedidoNegativo', `${total[1]}.${(total[2] || '').padEnd(2, '0')}`);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pagamento com valor diferente do total",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('valorPagamentoIncorreto');",
+                  "const raw = pm.collectionVariables.get('valorPedidoNegativo');",
+                  "if (!raw || !pm.collectionVariables.get('pedidoNegativoId')) throw new Error('Crie o pedido para erros de pagamento primeiro.');",
+                  "const total = /^(\\d+)(?:\\.(\\d{1,2}))?$/.exec(String(raw));",
+                  "if (!total) throw new Error('valorPedidoNegativo inválido.');",
+                  "const cents = Number(total[1]) * 100 + Number((total[2] || '').padEnd(2, '0'));",
+                  "if (!Number.isSafeInteger(cents)) throw new Error('Total fora do intervalo seguro para gerar o cenário negativo.');",
+                  "const wrong = cents === 0 ? 1 : cents - 1;",
+                  "pm.collectionVariables.set('valorPagamentoIncorreto', `${Math.floor(wrong / 100)}.${String(wrong % 100).padStart(2, '0')}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Valor divergente é rejeitado', function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json().erro.codigo).to.eql('VALOR_PAGAMENTO_INVALIDO');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_pedido\": \"{{pedidoNegativoId}}\",\n  \"valor_pago\": {{valorPagamentoIncorreto}},\n  \"forma_pagamento\": \"PIX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pagamentos"
+          }
+        },
+        {
+          "name": "Confirmar pedido sem pagamento aprovado",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const total = Number(pm.collectionVariables.get('valorPedidoNegativo'));",
+                  "if (!Number.isFinite(total) || total <= 0) throw new Error('Este cenário precisa de pedido com total positivo.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Confirmação exige pagamento aprovado', function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json().erro.codigo).to.eql('PAGAMENTO_NAO_APROVADO');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoNegativoId}}/status"
+          }
+        },
+        {
+          "name": "Consultar saldo antes da saída negativa",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('saldoEstoqueAtual');",
+                  "if (!pm.collectionVariables.get('estoqueId') || pm.collectionVariables.get('estoqueBuscaConcluida') !== 'true' || pm.collectionVariables.get('estoqueContextoUnidadeId') !== String(pm.collectionVariables.get('unidadeId')) || pm.collectionVariables.get('estoqueContextoProdutoId') !== String(pm.collectionVariables.get('produtoId'))) throw new Error('Localize o estoque correspondente à unidade e ao produto atuais antes do cenário negativo.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const estoque = pm.response.json();",
+                  "if (pm.response.code !== 200 || estoque?.quantidade_atual == null) throw new Error('Resposta sem quantidade_atual.');",
+                  "pm.collectionVariables.set('saldoEstoqueAtual', String(estoque.quantidade_atual));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/estoque/{{estoqueId}}"
+          }
+        },
+        {
+          "name": "Tentar saída maior que o saldo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('quantidadeEstoqueNegativa');",
+                  "const saldo = Number(pm.collectionVariables.get('saldoEstoqueAtual'));",
+                  "if (!Number.isInteger(saldo) || saldo < 0 || saldo >= 2147483647) throw new Error('Saldo ausente ou sem margem para construir a saída negativa.');",
+                  "pm.collectionVariables.set('quantidadeEstoqueNegativa', String(saldo + 1));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Saída que deixaria saldo negativo é rejeitada', function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json().erro.codigo).to.eql('QUANTIDADE_INVALIDA');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_movimentacao\": \"SAIDA\",\n  \"quantidade\": {{quantidadeEstoqueNegativa}},\n  \"motivo\": \"Cenário negativo: saída excede o saldo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/estoque/{{estoqueId}}/movimentacoes"
+          }
+        },
+        {
+          "name": "Revogar consentimento para cenário negativo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('consentimentoFidelidade');",
+                  "pm.collectionVariables.unset('fidelidadeClienteId');",
+                  "pm.collectionVariables.unset('pontosSaldo');",
+                  "pm.collectionVariables.unset('chaveResgateSemConsentimento');",
+                  "if (!pm.collectionVariables.get('clienteId')) throw new Error('Crie ou selecione o cliente antes de revogar o consentimento.');",
+                  "pm.collectionVariables.set('chaveResgateSemConsentimento', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let consentimento = null;",
+                  "if (pm.response.code === 200) consentimento = pm.response.json()?.consentimento;",
+                  "if (pm.response.code !== 200 || consentimento !== false) {",
+                  "  pm.collectionVariables.unset('consentimentoFidelidade');",
+                  "  pm.collectionVariables.unset('fidelidadeClienteId');",
+                  "  throw new Error('A API não confirmou a revogação de consentimento.');",
+                  "}",
+                  "pm.collectionVariables.set('consentimentoFidelidade', 'false');",
+                  "pm.collectionVariables.set('fidelidadeClienteId', String(pm.collectionVariables.get('clienteId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consentimento\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/fidelidade/{{clienteId}}/consentimento"
+          }
+        },
+        {
+          "name": "Resgatar sem consentimento (negativo)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('clienteId') || pm.collectionVariables.get('fidelidadeClienteId') !== String(pm.collectionVariables.get('clienteId')) || pm.collectionVariables.get('consentimentoFidelidade') !== 'false') throw new Error('Revogue o consentimento do cliente atual antes do resgate negativo.');",
+                  "if (!pm.collectionVariables.get('chaveResgateSemConsentimento')) throw new Error('Inicie um novo cenário negativo revogando o consentimento para gerar sua chave.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Resgate sem consentimento é rejeitado', function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json().erro.codigo).to.eql('CONSENTIMENTO_NECESSARIO');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveResgateSemConsentimento}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pontos\": {{pontosResgateSemSaldo}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/fidelidade/{{clienteId}}/resgates"
+          }
+        },
+        {
+          "name": "Restaurar consentimento",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('clienteId')) throw new Error('Selecione o cliente antes de restaurar o consentimento.');",
+                  "pm.collectionVariables.unset('consentimentoFidelidade');",
+                  "pm.collectionVariables.unset('fidelidadeClienteId');",
+                  "pm.collectionVariables.unset('pontosSaldo');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let consentimento = null;",
+                  "if (pm.response.code === 200) consentimento = pm.response.json()?.consentimento;",
+                  "if (pm.response.code !== 200 || consentimento !== true) {",
+                  "  pm.collectionVariables.unset('consentimentoFidelidade');",
+                  "  pm.collectionVariables.unset('fidelidadeClienteId');",
+                  "  throw new Error('A API não confirmou a restauração do consentimento.');",
+                  "}",
+                  "pm.collectionVariables.set('consentimentoFidelidade', 'true');",
+                  "pm.collectionVariables.set('fidelidadeClienteId', String(pm.collectionVariables.get('clienteId')));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "PATCH",
             "header": [
@@ -879,11 +2540,137 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/fidelidade/1/consentimento"
+            "url": "{{baseUrl}}/api/fidelidade/{{clienteId}}/consentimento"
           }
         },
         {
-          "name": "Resgatar pontos",
+          "name": "Criar cliente sem pontos para cenário negativo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('clienteSemPontosId');",
+                  "pm.collectionVariables.unset('clienteSemPontosConsentidoId');",
+                  "pm.collectionVariables.unset('pontosSaldo');",
+                  "pm.collectionVariables.unset('consentimentoFidelidade');",
+                  "pm.collectionVariables.unset('fidelidadeClienteId');",
+                  "const estadoResgate = pm.collectionVariables.get('resgatePendente');",
+                  "const resgatePendente = estadoResgate === 'true' || (estadoResgate !== 'false' && ['resgateOriginalChave', 'resgateOriginalClienteId', 'resgateOriginalPontos'].some((key) => pm.collectionVariables.get(key)));",
+                  "if (!resgatePendente) {",
+                  "  pm.collectionVariables.unset('chaveResgate');",
+                  "  pm.collectionVariables.set('repetirResgate', 'false');",
+                  "}",
+                  "pm.collectionVariables.set('chaveResgateSaldoInsuficiente', pm.variables.replaceIn('{{$guid}}'));",
+                  "pm.collectionVariables.set('emailClienteSemPontos', `sem-pontos-${pm.variables.replaceIn('{{$guid}}')}@example.com`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const cliente = pm.response.json();",
+                  "if (pm.response.code !== 201 || cliente?.id_cliente == null) throw new Error('Resposta sem id_cliente.');",
+                  "pm.collectionVariables.set('clienteSemPontosId', String(cliente.id_cliente));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Cliente sem pontos\",\n  \"email\": \"{{emailClienteSemPontos}}\",\n  \"telefone\": \"81999990000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/clientes"
+          }
+        },
+        {
+          "name": "Consentir cliente sem pontos",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('clienteSemPontosConsentidoId');",
+                  "if (!pm.collectionVariables.get('clienteSemPontosId')) throw new Error('Crie o cliente sem pontos antes de consentir.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let consentimento = null;",
+                  "if (pm.response.code === 200) consentimento = pm.response.json()?.consentimento;",
+                  "if (pm.response.code !== 200 || consentimento !== true) throw new Error('A API não confirmou o consentimento do cliente sem pontos.');",
+                  "pm.collectionVariables.set('clienteSemPontosConsentidoId', String(pm.collectionVariables.get('clienteSemPontosId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consentimento\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/fidelidade/{{clienteSemPontosId}}/consentimento"
+          }
+        },
+        {
+          "name": "Resgatar acima do saldo (negativo)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('clienteSemPontosId') || pm.collectionVariables.get('clienteSemPontosConsentidoId') !== String(pm.collectionVariables.get('clienteSemPontosId'))) throw new Error('Crie e consinta o cliente sem pontos antes do resgate negativo.');",
+                  "if (!pm.collectionVariables.get('chaveResgateSaldoInsuficiente')) throw new Error('Crie um novo cliente sem pontos para gerar a chave deste cenário.');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Saldo insuficiente é rejeitado', function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json().erro.codigo).to.eql('SALDO_INSUFICIENTE');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -893,19 +2680,112 @@
               },
               {
                 "key": "Idempotency-Key",
-                "value": "resgate-exemplo-1"
+                "value": "{{chaveResgateSaldoInsuficiente}}"
               }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"pontos\": 1\n}",
+              "raw": "{\n  \"pontos\": {{pontosResgateSemSaldo}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "url": "{{baseUrl}}/api/fidelidade/1/resgates"
+            "url": "{{baseUrl}}/api/fidelidade/{{clienteSemPontosId}}/resgates"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operações de encerramento — exemplos independentes",
+      "description": "Execute somente quando os recursos não forem mais necessários. Exclusões podem retornar conflito quando houver vínculos ou histórico.",
+      "item": [
+        {
+          "name": "Desativar usuário",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}"
+          }
+        },
+        {
+          "name": "Desativar usuário (DELETE lógico)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}"
+          }
+        },
+        {
+          "name": "Desativar cliente",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/clientes/{{clienteId}}"
+          }
+        },
+        {
+          "name": "Excluir cliente elegível",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/clientes/{{clienteId}}"
+          }
+        },
+        {
+          "name": "Excluir produto",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/produtos/{{produtoId}}"
+          }
+        },
+        {
+          "name": "Desativar unidade",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ativo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/unidades/{{unidadeId}}"
           }
         }
       ]
